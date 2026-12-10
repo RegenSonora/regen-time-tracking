@@ -677,6 +677,10 @@ p {
   color: var(--muted);
 }
 
+.sig-name-link {
+  margin: 0 0 0 -8px;
+}
+
 .sig-card .error {
   margin: 0 16px 12px;
 }
