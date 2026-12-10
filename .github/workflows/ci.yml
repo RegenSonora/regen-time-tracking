@@ -76,7 +76,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry1.outputs.page_url || steps.retry2.outputs.page_url }}
     steps:
       - uses: actions/download-artifact@v8
         with:
@@ -86,5 +86,20 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist/
+      # Pages sometimes fails on GitHub's side ("Fetching artifact metadata
+      # failed"). On Nov 20, 2026 that left the in-app signature undeployed for
+      # three weeks, so try twice more before failing the job.
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - id: retry1
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - if: steps.retry1.outcome == 'failure'
+        run: sleep 300
+      - id: retry2
+        if: steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v5
