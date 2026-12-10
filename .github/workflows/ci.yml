@@ -37,6 +37,15 @@ jobs:
           name: dist
           path: dist/
           if-no-files-found: error
+      # The Pages build is uploaded here, minutes before the deploy job asks
+      # for it. Uploading it in the deploy job, a fraction of a second before
+      # deploying, sometimes failed: GitHub's artifact list didn't show it yet
+      # (Nov 20 and Dec 10, 2026).
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist/
+          retention-days: 7
 
   e2e:
     needs: check
@@ -78,17 +87,10 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url || steps.retry1.outputs.page_url || steps.retry2.outputs.page_url }}
     steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: dist
-          path: dist/
       - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist/
-      # Pages sometimes fails on GitHub's side ("Fetching artifact metadata
-      # failed"). On Nov 20, 2026 that left the in-app signature undeployed for
-      # three weeks, so try twice more before failing the job.
+      # Deploys the "github-pages" artifact the check job uploaded. Pages can
+      # still fail on GitHub's side; on Nov 20, 2026 that left the in-app
+      # signature undeployed for three weeks, so try twice more before failing.
       - id: deployment
         continue-on-error: true
         uses: actions/deploy-pages@v5
@@ -103,3 +105,18 @@ jobs:
       - id: retry2
         if: steps.retry1.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # A deploy that reports success but isn't live fails the job: the live
+      # sw.js must carry this commit (scripts/build.mjs stamps it).
+      - name: Check the live app is this commit
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url || steps.retry1.outputs.page_url || steps.retry2.outputs.page_url }}
+        run: |
+          sha="${GITHUB_SHA:0:7}"
+          for try in 1 2 3 4 5 6 7 8 9 10; do
+            live="$(curl -fsS "${PAGE_URL%/}/sw.js?v=$sha-$try" | head -n 1 || true)"
+            echo "Try $try: $live"
+            case "$live" in *"+$sha"*) echo "Live app is $sha."; exit 0 ;; esac
+            sleep 30
+          done
+          echo "::error::The live app is not $sha after 5 minutes. Re-run this job."
+          exit 1
