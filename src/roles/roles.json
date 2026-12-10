@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": 7,
+  "version": 8,
   "role_groups": [
     {
       "name": "Community Care Team",
@@ -1491,6 +1491,10 @@
                 {
                   "id": "leos-other",
                   "count_ids": []
+                },
+                {
+                  "id": "hosting-open-hours",
+                  "count_ids": ["people_helped_open_hours"]
                 }
               ]
             },

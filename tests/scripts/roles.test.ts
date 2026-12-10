@@ -219,7 +219,7 @@ const TEAM_LEAD_LINES: [string, [string, string[]][]][] = [
   ['other-contractors', [['other', []]]],
 ];
 
-// Regen Catering Contractor lines, in the source's line order (decision 0042).
+// Regen Catering Contractor lines, in the source's line order (decisions 0042, 0047).
 const CATERING_LINES: [string, [string, string[]][]][] = [
   [
     'maintenance-labor',
@@ -240,6 +240,7 @@ const CATERING_LINES: [string, [string, string[]][]][] = [
       ['leos-maintenance', []],
       ['hosting-special-event', ['Meals served', 'Special events hosted']],
       ['leos-other', []],
+      ['hosting-open-hours', ['People helped at open hours']],
     ],
   ],
   [
