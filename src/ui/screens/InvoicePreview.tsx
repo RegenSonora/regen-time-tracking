@@ -1,21 +1,23 @@
 // Invoice preview (SPEC §6, §9, wireframe Invoice): what the invoice will say, then Apply
-// signature and "Create invoice files", which locks the entries (decision 0046). Employees preview
-// a timesheet: hours only, no contract limit (decision 0031).
+// signature and "Create invoice files", which locks the entries (decision 0046). It lists pay by GL
+// account and class, as page 1 will (decision 0049). Employees preview a timesheet, with their
+// gross wages and no contract limit (decisions 0031, 0049).
 import { useState } from 'preact/hooks';
 import {
   buildInvoiceDraft,
+  coding,
+  countsByPeriod,
   countText,
-  invoiceRowCells,
-  invoiceRows,
-  unbilledNote,
   formatDollars,
   formatQuarters,
+  hoursNote,
   invoiceCounts,
-  paginateTimesheet,
+  totalLabel,
   uninvoicedEntries,
   usableSignature,
   type NteStatus,
 } from '../../core';
+import { invoicePageCount } from '../../files';
 import { dateRange, longDate } from '../../files/text';
 import { COUNT_DEFS } from '../../roles';
 import { phoneNow } from '../../storage';
@@ -129,14 +131,15 @@ export function InvoicePreview() {
 
   const invoice = draft.invoice;
   const dates = new Set(invoice.entries.map((e) => e.entry_date)).size;
-  const pages = paginateTimesheet(invoice, source).length;
+  // The draft has no fingerprint yet; any stands in, since every one is the same length.
+  const pages = invoicePageCount({ ...invoice, fingerprint: '0'.repeat(64) }, source);
+  const pay = coding(invoice);
   const count = invoice.entries.length;
   const later = uninvoicedEntries(data.entries, source.id).length - count;
-  // Only counts with a value this period, as page 1 lists them (decision 0029).
-  const counts = invoiceCounts(
-    invoice.count_defs,
-    invoice.counts_period,
-    invoice.counts_all_time,
+  // Only counts with a value this period, highest first, as page 1 lists them (decisions 0029,
+  // 0049).
+  const counts = countsByPeriod(
+    invoiceCounts(invoice.count_defs, invoice.counts_period, invoice.counts_all_time),
   ).map((c) => ({
     label: c.label,
     value: countText(c.period, {
@@ -248,8 +251,7 @@ export function InvoicePreview() {
         <div class="kv-row">
           <dt>Entries</dt>
           <dd>
-            {count} on {plural(dates, 'date', 'dates')} (
-            {plural(pages, 'timesheet page', 'timesheet pages')})
+            {count} on {plural(dates, 'date', 'dates')} ({plural(pages, 'PDF page', 'PDF pages')})
           </dd>
         </div>
         <div class="kv-row">
@@ -258,45 +260,49 @@ export function InvoicePreview() {
         </div>
       </dl>
 
-      <h2 class="sec">{employee ? 'Hours by budget line' : 'Amount by budget line'}</h2>
+      <h2 class="sec">Pay by GL account and class</h2>
+      <p class="hint">
+        The office uses these to record your pay. It fills in any that say “Office to code”.
+      </p>
       <table class="card lines">
         <caption class="sr-only">
-          {employee ? 'Hours' : 'Hours and amount'} by budget line,{' '}
-          {shortDateLabel(invoice.period_start)} to {shortDateLabel(invoice.period_end)}
+          Hours and amount by GL account and class, {shortDateLabel(invoice.period_start)} to{' '}
+          {shortDateLabel(invoice.period_end)}
         </caption>
         <thead class="sr-only">
           <tr>
-            <th scope="col">Budget line</th>
+            <th scope="col">GL account and class</th>
             <th scope="col">Hours</th>
-            {!employee && <th scope="col">Amount</th>}
+            <th scope="col">Amount</th>
           </tr>
         </thead>
         <tbody>
-          {invoiceRows(invoice).map((row) => {
-            const cells = invoiceRowCells(row);
-            return (
-              <tr key={cells.name}>
-                <th scope="row">{cells.name}</th>
-                <td class="lines-hours">
-                  {cells.quarters === null
-                    ? row.kind === 'flat' || row.kind === 'trip'
-                      ? `× ${cells.rate}`
-                      : cells.rate
-                    : `${formatQuarters(cells.quarters)} hrs`}
-                </td>
-                {!employee && <td class="lines-amount">{formatDollars(cells.amount_cents)}</td>}
-              </tr>
-            );
-          })}
+          {pay.rows.map((row, i) => (
+            <tr key={String(i)}>
+              <th scope="row">
+                {row.gl_account === null && row.class === null ? (
+                  <span class="code-main">Office to code</span>
+                ) : (
+                  <>
+                    <span class="code-main">{row.gl_account ?? 'GL account: office to code'}</span>
+                    <span class="code-sub">{row.class ?? 'Class: office to code'}</span>
+                  </>
+                )}
+                {row.blank_for !== null && <span class="code-sub">For: {row.blank_for}</span>}
+              </th>
+              <td class="lines-hours">{formatQuarters(row.quarters)} hrs</td>
+              <td class="lines-amount">{formatDollars(row.amount_cents)}</td>
+            </tr>
+          ))}
           <tr class="lines-total">
-            <th scope="row">Total</th>
-            <td class="lines-hours">{formatQuarters(invoice.total_quarters)} hrs</td>
-            {!employee && <td class="lines-amount">{formatDollars(invoice.total_cents)}</td>}
+            <th scope="row">{totalLabel(invoice)}</th>
+            <td class="lines-hours">{formatQuarters(pay.quarters)} hrs</td>
+            <td class="lines-amount">{formatDollars(pay.amount_cents)}</td>
           </tr>
         </tbody>
       </table>
 
-      {unbilledNote(invoice) && <p class="hint">{unbilledNote(invoice)}.</p>}
+      {hoursNote(pay) && <p class="hint">{hoursNote(pay)}.</p>}
 
       {!employee && <ContractLimit nte={invoice.nte} />}
 
