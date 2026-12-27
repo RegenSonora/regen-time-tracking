@@ -1,0 +1,782 @@
+[
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Outreach",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Interview and intake",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Screening and referrals",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Resource research",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Resource acquisition",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Application assistance",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Transportation",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:Transportation Service"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Advocacy",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Conversational support",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Supporting client self-efficacy",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Technical assistance",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Client or community workshops",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Client check in",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Client follow up",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Re-screening",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Individual and community assessment",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Documentation",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Data analysis and reporting",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Developing tools/processes",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Meetings",
+    "Salaries: Community Health Worker Trainee",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-TE01",
+    "CHW experience hours",
+    "Training / continuing education",
+    "Salaries: Community Health Worker Trainee",
+    "Team Development"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Interview and intake",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Screening and referrals",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Resource research",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Resource acquisition",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Application assistance",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Transportation service",
+    "Salaries",
+    "Community Health Initiative:Transportation Service"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Advocacy",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Social support",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Technical assistance",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Client check in",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Client follow up",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Domestic support",
+    "Salaries",
+    "Community Health Initiative:Domestic Support"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Leo's CHW support",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "CHW partnership building",
+    "Salaries",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Marketing and outreach",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "CHW internal meetings",
+    "Salaries",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Documentation",
+    "Salaries",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Developing tools/processes",
+    "Salaries",
+    "Community Health Initiative:CHW Resource development"
+  ],
+  [
+    "CHW-CE01",
+    "Community Health Work",
+    "Other",
+    "Salaries",
+    "Community Health Initiative:CHW Services"
+  ],
+  ["CHW-CE01", "Leo's", "Hosting open hours", "Salaries", "Leo's:Open Hours"],
+  ["CHW-CE01", "Leo's", "Cooking Monday breakfast", "Salaries", "Leo's:Monday Breakfast Service"],
+  ["CHW-CE01", "Leo's", "Hosting Monday breakfast", "Salaries", "Leo's:Monday Breakfast Service"],
+  ["CHW-CE01", "Leo's", "Serving Monday dinner", "Salaries", "Leo's:Monday Breakfast Service"],
+  ["CHW-CE01", "Leo's", "Cooking Wednesday dinner", "Salaries", "Leo's:Wednesday Dinner Service"],
+  ["CHW-CE01", "Leo's", "Serving Wednesday dinner", "Salaries", "Leo's:Wednesday Dinner Service"],
+  ["CHW-CE01", "Leo's", "Hosting Wednesday dinner", "Salaries", "Leo's:Wednesday Dinner Service"],
+  ["CHW-CE01", "Leo's", "Hosting special event", "Salaries", "Leo's:Special Event"],
+  ["CHW-CE01", "Leo's", "Leo's internal meetings", "Salaries", "Leo's"],
+  ["CHW-CE01", "Leo's", "Leo's maintenance", "Salaries", "Leo's"],
+  ["CHW-CE01", "Leo's", "Leo's marketing", "Salaries", "Marketing"],
+  ["CHW-CE01", "Leo's", "Leo's other", "Salaries", "Leo's"],
+  ["CHW-CE01", "Eat Local Network", "Eat Local meetings", "Salaries", "Eat Local Initiative"],
+  [
+    "CHW-CE01",
+    "Eat Local Network",
+    "Eat Local Forum event assistance",
+    "Salaries",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  [
+    "CHW-CE01",
+    "Eat Local Network",
+    "Full Moon Garden Party event support",
+    "Salaries",
+    "Eat Local Initiative:Full Moon Garden Party"
+  ],
+  [
+    "CHW-CE01",
+    "Eat Local Network",
+    "Green Thumb Warriors event support",
+    "Salaries",
+    "Eat Local Initiative:Green Thumb Warriors"
+  ],
+  [
+    "CHW-CE01",
+    "Eat Local Network",
+    "Green Thumb Warriors planning",
+    "Salaries",
+    "Eat Local Initiative:Green Thumb Warriors"
+  ],
+  [
+    "CHW-CE01",
+    "Eat Local Network",
+    "Eat Local Network: other",
+    "Salaries",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  ["CHW-CE01", "Admin", "Admin: marketing", "Salaries", "Marketing"],
+  ["CHW-CE01", "Admin", "Admin: staffing", "Salaries", "Admin"],
+  ["CHW-CE01", "Other", "Other", "Salaries", null],
+  [
+    "R-TL01",
+    "Fire risk reduction work",
+    "Firewise assessing",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-TL01",
+    "Fire risk reduction work",
+    "Residential fuel reduction",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-TL01",
+    "Fire risk reduction work",
+    "Municipal fuel reduction",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-TL01",
+    "Fire risk reduction work",
+    "Dump runs",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-TL01",
+    "Maintenance labor",
+    "LEHR maintenance",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Supporting"
+  ],
+  [
+    "R-TL01",
+    "Maintenance labor",
+    "Pinal garden maintenance",
+    "Maintenance Labor",
+    "Eat Local Initiative:Garden"
+  ],
+  [
+    "R-TL01",
+    "Maintenance labor",
+    "Regen lot clean and maintenance",
+    "Maintenance Labor",
+    "Community Housing Initiative:Land improvements"
+  ],
+  [
+    "R-TL01",
+    "Maintenance labor",
+    "Transport and supply runs",
+    "Transportation Contractors",
+    "Community Resilience Initiative"
+  ],
+  [
+    "R-TL01",
+    "Resilient Home Services contracting",
+    "Plant propagation",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-TL01",
+    "Resilient Home Services contracting",
+    "Tree planting",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-TL01",
+    "Resilient Home Services contracting",
+    "Tree removal",
+    "Other Contractors",
+    "Community Resilience Initiative:Tree removal"
+  ],
+  [
+    "R-TL01",
+    "Resilient Home Services contracting",
+    "Water harvesting",
+    "Water harvesting Labor",
+    "Community Resilience Initiative:Water harvesting"
+  ],
+  [
+    "R-TL01",
+    "Resilient Home Services contracting",
+    "Garden support",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Supporting"
+  ],
+  ["R-TL01", "Team development", "Paid training", "Other Contractors", "Team Development"],
+  ["R-TL01", "Other contractors", "Other", "Other Contractors", null],
+  [
+    "R-GC01",
+    "Resilient Home Services contracting",
+    "Plant propagation",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-GC01",
+    "Resilient Home Services contracting",
+    "Tree planting",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-GC01",
+    "Resilient Home Services contracting",
+    "Tree removal",
+    "Other Contractors",
+    "Community Resilience Initiative:Tree removal"
+  ],
+  [
+    "R-GC01",
+    "Resilient Home Services contracting",
+    "Water harvesting",
+    "Water harvesting Labor",
+    "Community Resilience Initiative:Water harvesting"
+  ],
+  [
+    "R-GC01",
+    "Resilient Home Services contracting",
+    "Garden support",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Supporting"
+  ],
+  ["R-GC01", "Other contractors", "Other", "Other Contractors", null],
+  ["R-GC01", "Leo's", "Hosting open hours", "Event Support", "Leo's:Open Hours"],
+  [
+    "R-GC01",
+    "Leo's",
+    "Cooking Monday breakfast",
+    "Kitchen & Catering Labor",
+    "Leo's:Monday Breakfast Service"
+  ],
+  [
+    "R-GC01",
+    "Leo's",
+    "Hosting Monday breakfast",
+    "Event Support",
+    "Leo's:Monday Breakfast Service"
+  ],
+  ["R-GC01", "Leo's", "Serving Monday dinner", "Event Support", "Leo's:Monday Breakfast Service"],
+  [
+    "R-GC01",
+    "Leo's",
+    "Cooking Wednesday dinner",
+    "Kitchen & Catering Labor",
+    "Leo's:Wednesday Dinner Service"
+  ],
+  [
+    "R-GC01",
+    "Leo's",
+    "Serving Wednesday dinner",
+    "Event Support",
+    "Leo's:Wednesday Dinner Service"
+  ],
+  [
+    "R-GC01",
+    "Leo's",
+    "Hosting Wednesday dinner",
+    "Event Support",
+    "Leo's:Wednesday Dinner Service"
+  ],
+  ["R-GC01", "Leo's", "Hosting special event", "Event Support", "Leo's:Special Event"],
+  ["R-GC01", "Leo's", "Leo's internal meetings", "Other Contractors", "Leo's"],
+  ["R-GC01", "Leo's", "Leo's maintenance", "Maintenance Labor", "Leo's"],
+  ["R-GC01", "Leo's", "Leo's marketing", "Graphic Design & Marketing Support", "Marketing"],
+  ["R-GC01", "Leo's", "Leo's other", "Other Contractors", "Leo's"],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Eat Local Forum event assistance",
+    "Event Support",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Full Moon Garden Party event support",
+    "Event Support",
+    "Eat Local Initiative:Full Moon Garden Party"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Green Thumb Warriors event support",
+    "Green Thumb Warrior Guide",
+    "Eat Local Initiative:Green Thumb Warriors"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Gleaning",
+    "Gleaning and Food processing Labor",
+    "Eat Local Initiative:Gleaning"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Food processing",
+    "Gleaning and Food processing Labor",
+    "Eat Local Initiative:Food processing"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Eat Local marketing",
+    "Graphic Design & Marketing Support",
+    "Marketing"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "LEHR reset",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Resetting"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Garden maintenance",
+    "Maintenance Labor",
+    "Eat Local Initiative:Garden"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "LEHR maintenance",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Supporting"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Eat Local grower support",
+    "Other Contractors",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "LEHR installation",
+    "LEHR garden building",
+    "Eat Local Initiative:LEHR Purchasing"
+  ],
+  [
+    "R-GC01",
+    "Eat Local Network",
+    "Eat Local Network: other",
+    "Other Contractors",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  [
+    "R-GC01",
+    "Domestic support",
+    "Domestic support",
+    "Domestic Support",
+    "Community Health Initiative:Domestic Support"
+  ],
+  [
+    "R-GC01",
+    "Transportation Service",
+    "Transportation service",
+    "Transportation Contractors",
+    "Community Health Initiative:Transportation Service"
+  ],
+  [
+    "R-GC01",
+    "Community Care Work",
+    "Other",
+    "Community Health Labor",
+    "Community Health Initiative:CHW Services"
+  ],
+  [
+    "R-C01",
+    "Fire risk reduction work",
+    "Residential fuel reduction",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-C01",
+    "Fire risk reduction work",
+    "Municipal fuel reduction",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-C01",
+    "Fire risk reduction work",
+    "Dump runs",
+    "Fire prevention Labor",
+    "Community Resilience Initiative:Wildfire risk reduction"
+  ],
+  [
+    "R-C01",
+    "Maintenance labor",
+    "Pinal garden maintenance",
+    "Maintenance Labor",
+    "Eat Local Initiative:Garden"
+  ],
+  [
+    "R-C01",
+    "Maintenance labor",
+    "Regen lot clean and maintenance",
+    "Maintenance Labor",
+    "Community Housing Initiative:Land improvements"
+  ],
+  [
+    "R-C01",
+    "Maintenance labor",
+    "LEHR reset",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Resetting"
+  ],
+  ["R-C01", "Maintenance labor", "Leo's maintenance", "Maintenance Labor", "Leo's"],
+  [
+    "R-C01",
+    "Resilient Home Services contracting",
+    "Plant propagation",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-C01",
+    "Resilient Home Services contracting",
+    "Tree planting",
+    "Propagation and planting Labor",
+    "Community Resilience Initiative:Planting and propagation"
+  ],
+  [
+    "R-C01",
+    "Resilient Home Services contracting",
+    "Tree removal",
+    "Other Contractors",
+    "Community Resilience Initiative:Tree removal"
+  ],
+  [
+    "R-C01",
+    "Resilient Home Services contracting",
+    "Water harvesting",
+    "Water harvesting Labor",
+    "Community Resilience Initiative:Water harvesting"
+  ],
+  [
+    "R-C01",
+    "Resilient Home Services contracting",
+    "Garden support",
+    "LEHR garden maintenance & Support",
+    "Eat Local Initiative:LEHR Supporting"
+  ],
+  ["R-C01", "Other contractors", "Other", "Other Contractors", "Community Resilience Initiative"],
+  ["R-CC01", "Maintenance labor", "Leo's maintenance", "Maintenance Labor", "Leo's"],
+  [
+    "R-CC01",
+    "Maintenance labor",
+    "Garden maintenance",
+    "Maintenance Labor",
+    "Eat Local Initiative:Garden"
+  ],
+  ["R-CC01", "Maintenance labor", "Vehicle maintenance", "Maintenance Labor", null],
+  ["R-CC01", "Maintenance labor", "Other maintenance", "Maintenance Labor", null],
+  ["R-CC01", "Other contractors", "Other", "Kitchen & Catering Labor", null],
+  [
+    "R-CC01",
+    "Leo's",
+    "Monday breakfast service",
+    "Kitchen & Catering Labor",
+    "Leo's:Monday Breakfast Service"
+  ],
+  [
+    "R-CC01",
+    "Leo's",
+    "Wednesday dinner service",
+    "Kitchen & Catering Labor",
+    "Leo's:Wednesday Dinner Service"
+  ],
+  ["R-CC01", "Leo's", "Leo's internal meetings", "Kitchen & Catering Labor", "Leo's"],
+  ["R-CC01", "Leo's", "Leo's maintenance", "Maintenance Labor", "Leo's"],
+  ["R-CC01", "Leo's", "Hosting special event", "Kitchen & Catering Labor", "Leo's:Special Event"],
+  ["R-CC01", "Leo's", "Leo's other", null, "Leo's"],
+  ["R-CC01", "Leo's", "Hosting open hours", "Kitchen & Catering Labor", "Leo's:Open Hours"],
+  [
+    "R-CC01",
+    "Eat Local Network",
+    "Eat Local Forum event assistance",
+    "Kitchen & Catering Labor",
+    "Eat Local Initiative:Eat Local Network"
+  ],
+  [
+    "R-CC01",
+    "Eat Local Network",
+    "Full Moon Garden Party event support",
+    "Kitchen & Catering Labor",
+    "Eat Local Initiative:Full Moon Garden Party"
+  ],
+  [
+    "R-CC01",
+    "Eat Local Network",
+    "Gleaning",
+    "Gleaning and Food processing Labor",
+    "Eat Local Initiative:Gleaning"
+  ],
+  [
+    "R-CC01",
+    "Eat Local Network",
+    "Food processing",
+    "Gleaning and Food processing Labor",
+    "Eat Local Initiative:Food processing"
+  ],
+  [
+    "R-CC01",
+    "Eat Local Network",
+    "Garden maintenance",
+    "Maintenance Labor",
+    "Eat Local Initiative:Garden"
+  ],
+  ["R-CC01", "Eat Local Network", "Eat Local Network: other", null, "Eat Local Initiative"],
+  [
+    "R-CCC01",
+    "Other contractors",
+    "Other",
+    "Community Health Labor",
+    "Community Health Initiative"
+  ],
+  [
+    "R-CCC01",
+    "Domestic support",
+    "Domestic support",
+    "Domestic Support",
+    "Community Health Initiative:Domestic Support"
+  ],
+  [
+    "R-CCC01",
+    "Transportation Service",
+    "Transportation service",
+    "Transportation Contractors",
+    "Community Health Initiative:Transportation Service"
+  ],
+  [
+    "R-CCC01",
+    "Community Care Work",
+    "Other",
+    "Community Health Labor",
+    "Community Health Initiative:CHW Services"
+  ]
+]

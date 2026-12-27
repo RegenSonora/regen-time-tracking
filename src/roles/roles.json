@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "version": 8,
+  "version": 9,
   "role_groups": [
     {
       "name": "Community Care Team",
@@ -315,11 +315,15 @@
               "tasks": [
                 {
                   "id": "outreach",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "interview-and-intake",
-                  "count_ids": ["applications_completed", "screenings_conducted"]
+                  "count_ids": ["applications_completed", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "screening-and-referrals",
@@ -328,11 +332,15 @@
                     "referral_followups",
                     "applications_completed",
                     "screenings_conducted"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "resource-research",
-                  "count_ids": ["contacts", "referral_followups"]
+                  "count_ids": ["contacts", "referral_followups"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "resource-acquisition",
@@ -345,7 +353,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "application-assistance",
@@ -355,7 +365,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "transportation",
@@ -364,7 +376,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "advocacy",
@@ -375,11 +389,15 @@
                     "quick_wins_provided",
                     "screenings_conducted",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "conversational-support",
-                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"]
+                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "supporting-client-self-efficacy",
@@ -389,15 +407,21 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "technical-assistance",
-                  "count_ids": ["client_goals_achieved", "quick_wins_provided"]
+                  "count_ids": ["client_goals_achieved", "quick_wins_provided"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-or-community-workshops",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-check-in",
@@ -407,7 +431,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-follow-up",
@@ -418,35 +444,51 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "re-screening",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "planning-and-conducting-surveys",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "documentation",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "data-analysis-and-reporting",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "developing-tools-processes",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "training-continuing-education",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 }
               ]
             }
@@ -478,11 +520,15 @@
               "tasks": [
                 {
                   "id": "outreach",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "interview-and-intake",
-                  "count_ids": ["applications_completed", "screenings_conducted"]
+                  "count_ids": ["applications_completed", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "screening-and-referrals",
@@ -491,11 +537,15 @@
                     "referral_followups",
                     "applications_completed",
                     "screenings_conducted"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "resource-research",
-                  "count_ids": ["contacts", "referral_followups"]
+                  "count_ids": ["contacts", "referral_followups"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "resource-acquisition",
@@ -508,7 +558,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "application-assistance",
@@ -518,7 +570,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "transportation",
@@ -527,7 +581,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "advocacy",
@@ -538,11 +594,15 @@
                     "quick_wins_provided",
                     "screenings_conducted",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "conversational-support",
-                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"]
+                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "supporting-client-self-efficacy",
@@ -552,15 +612,21 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "technical-assistance",
-                  "count_ids": ["client_goals_achieved", "quick_wins_provided"]
+                  "count_ids": ["client_goals_achieved", "quick_wins_provided"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-or-community-workshops",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-check-in",
@@ -570,7 +636,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "client-follow-up",
@@ -581,35 +649,51 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "re-screening",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "planning-and-conducting-surveys",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "documentation",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "data-analysis-and-reporting",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "developing-tools-processes",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "training-continuing-education",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 }
               ]
             }
@@ -628,11 +712,15 @@
               "tasks": [
                 {
                   "id": "outreach",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "interview-and-intake",
-                  "count_ids": ["applications_completed", "screenings_conducted"]
+                  "count_ids": ["applications_completed", "screenings_conducted"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "screening-and-referrals",
@@ -641,11 +729,15 @@
                     "referral_followups",
                     "applications_completed",
                     "screenings_conducted"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "resource-research",
-                  "count_ids": ["contacts", "referral_followups"]
+                  "count_ids": ["contacts", "referral_followups"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "resource-acquisition",
@@ -658,7 +750,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "application-assistance",
@@ -668,7 +762,9 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "transportation",
@@ -677,7 +773,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:Transportation Service"
                 },
                 {
                   "id": "advocacy",
@@ -688,11 +786,15 @@
                     "quick_wins_provided",
                     "screenings_conducted",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "conversational-support",
-                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"]
+                  "count_ids": ["contacts", "referrals_given", "quick_wins_provided"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "supporting-client-self-efficacy",
@@ -702,15 +804,21 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "technical-assistance",
-                  "count_ids": ["client_goals_achieved", "quick_wins_provided"]
+                  "count_ids": ["client_goals_achieved", "quick_wins_provided"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "client-or-community-workshops",
-                  "count_ids": ["contacts"]
+                  "count_ids": ["contacts"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "client-check-in",
@@ -720,7 +828,9 @@
                     "applications_completed",
                     "client_goals_achieved",
                     "quick_wins_provided"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "client-follow-up",
@@ -731,35 +841,51 @@
                     "client_goals_achieved",
                     "quick_wins_provided",
                     "applications_approved"
-                  ]
+                  ],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "re-screening",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "planning-and-conducting-surveys",
-                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"]
+                  "count_ids": ["contacts", "referrals_given", "screenings_conducted"],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "documentation",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "data-analysis-and-reporting",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "developing-tools-processes",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "training-continuing-education",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries: Community Health Worker Trainee",
+                  "class": "Team Development"
                 }
               ]
             }
@@ -784,23 +910,33 @@
               "tasks": [
                 {
                   "id": "interview-and-intake",
-                  "count_ids": ["client_intake_conversations"]
+                  "count_ids": ["client_intake_conversations"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "screening-and-referrals",
-                  "count_ids": ["referrals_given", "screenings_conducted"]
+                  "count_ids": ["referrals_given", "screenings_conducted"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "resource-research",
-                  "count_ids": ["chw_resources_unlocked"]
+                  "count_ids": ["chw_resources_unlocked"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "resource-acquisition",
-                  "count_ids": ["people_helped_acquire_resources", "resource_value_unlocked"]
+                  "count_ids": ["people_helped_acquire_resources", "resource_value_unlocked"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "application-assistance",
-                  "count_ids": ["applications_submitted", "people_helped_applying"]
+                  "count_ids": ["applications_submitted", "people_helped_applying"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "transportation-service",
@@ -810,27 +946,39 @@
                     "miles_driven",
                     "resource_appointments_driven",
                     "rides_dispatched"
-                  ]
+                  ],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:Transportation Service"
                 },
                 {
                   "id": "advocacy",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "social-support",
-                  "count_ids": ["people_given_social_support"]
+                  "count_ids": ["people_given_social_support"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "technical-assistance",
-                  "count_ids": ["people_helped_technical_assistance"]
+                  "count_ids": ["people_helped_technical_assistance"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "client-check-in",
-                  "count_ids": ["check_ins_made"]
+                  "count_ids": ["check_ins_made"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "client-follow-up",
-                  "count_ids": ["client_followups_made"]
+                  "count_ids": ["client_followups_made"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "domestic-support",
@@ -838,35 +986,51 @@
                     "homes_cleaned",
                     "in_home_meals_made",
                     "people_helped_domestic_support"
-                  ]
+                  ],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:Domestic Support"
                 },
                 {
                   "id": "leos-chw-support",
-                  "count_ids": ["people_served_at_leos"]
+                  "count_ids": ["people_served_at_leos"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "chw-partnership-building",
-                  "count_ids": ["chw_partners_engaged"]
+                  "count_ids": ["chw_partners_engaged"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "marketing-and-outreach",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 },
                 {
                   "id": "chw-internal-meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "documentation",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "developing-tools-processes",
-                  "count_ids": ["tools_developed", "processes_developed"]
+                  "count_ids": ["tools_developed", "processes_developed"],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Resource development"
                 },
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Community Health Initiative:CHW Services"
                 }
               ]
             },
@@ -875,51 +1039,75 @@
               "tasks": [
                 {
                   "id": "hosting-open-hours",
-                  "count_ids": ["people_helped_open_hours"]
+                  "count_ids": ["people_helped_open_hours"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Open Hours"
                 },
                 {
                   "id": "cooking-monday-breakfast",
-                  "count_ids": ["meals_cooked"]
+                  "count_ids": ["meals_cooked"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "hosting-monday-breakfast",
-                  "count_ids": ["people_at_events_hosted"]
+                  "count_ids": ["people_at_events_hosted"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "serving-monday-dinner",
-                  "count_ids": ["meals_served"]
+                  "count_ids": ["meals_served"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "cooking-wednesday-dinner",
-                  "count_ids": ["meals_cooked"]
+                  "count_ids": ["meals_cooked"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "serving-wednesday-dinner",
-                  "count_ids": ["meals_served"]
+                  "count_ids": ["meals_served"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "hosting-wednesday-dinner",
-                  "count_ids": ["people_at_events_hosted"]
+                  "count_ids": ["people_at_events_hosted"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "hosting-special-event",
-                  "count_ids": ["special_events_hosted", "people_at_events_hosted"]
+                  "count_ids": ["special_events_hosted", "people_at_events_hosted"],
+                  "gl_account": "Salaries",
+                  "class": "Leo's:Special Event"
                 },
                 {
                   "id": "leos-internal-meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Leo's"
                 },
                 {
                   "id": "leos-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Leo's"
                 },
                 {
                   "id": "leos-marketing",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Marketing"
                 },
                 {
                   "id": "leos-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Leo's"
                 }
               ]
             },
@@ -928,27 +1116,39 @@
               "tasks": [
                 {
                   "id": "eat-local-meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative"
                 },
                 {
                   "id": "eat-local-forum-event-assistance",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 },
                 {
                   "id": "full-moon-garden-party-event-support",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative:Full Moon Garden Party"
                 },
                 {
                   "id": "green-thumb-warriors-event-support",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative:Green Thumb Warriors"
                 },
                 {
                   "id": "green-thumb-warriors-planning",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative:Green Thumb Warriors"
                 },
                 {
                   "id": "eat-local-network-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 }
               ]
             },
@@ -957,11 +1157,15 @@
               "tasks": [
                 {
                   "id": "admin-marketing",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Marketing"
                 },
                 {
                   "id": "admin-staffing",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": "Admin"
                 }
               ]
             },
@@ -970,7 +1174,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Salaries",
+                  "class": null
                 }
               ]
             }
@@ -985,53 +1191,75 @@
               "tasks": [
                 {
                   "id": "planning-meeting",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "quarterly-partnership-meeting",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "chw-referral-services",
-                  "count_ids": ["tisupp_referrals_given"]
+                  "count_ids": ["tisupp_referrals_given"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "training-hours",
-                  "count_ids": ["trainings_completed"]
+                  "count_ids": ["trainings_completed"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "developing-materials",
-                  "count_ids": ["materials_completed"]
+                  "count_ids": ["materials_completed"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "listening-sessions",
-                  "count_ids": ["listening_sessions_conducted"]
+                  "count_ids": ["listening_sessions_conducted"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "marketing-and-outreach",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "family-workshop-facilitation",
-                  "count_ids": ["workshops_facilitated", "workshop_attendees"]
+                  "count_ids": ["workshops_facilitated", "workshop_attendees"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "full-moon-garden-party-support",
                   "count_ids": [
                     "full_moon_garden_parties_supported",
                     "full_moon_garden_party_attendees"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "youth-academy-support",
-                  "count_ids": ["leadership_academy_attendees"]
+                  "count_ids": ["leadership_academy_attendees"],
+                  "gl_account": null,
+                  "class": null
                 },
                 {
                   "id": "green-thumb-warriors-support",
                   "count_ids": [
                     "green_thumb_warriors_youth_participants",
                     "green_thumb_warriors_sessions_supported"
-                  ]
+                  ],
+                  "gl_account": null,
+                  "class": null
                 }
               ]
             }
@@ -1055,19 +1283,27 @@
               "tasks": [
                 {
                   "id": "firewise-assessing",
-                  "count_ids": ["trailer_loads_removed", "assessments_completed"]
+                  "count_ids": ["trailer_loads_removed", "assessments_completed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 },
                 {
                   "id": "residential-fuel-reduction",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 },
                 {
                   "id": "municipal-fuel-reduction",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 },
                 {
                   "id": "dump-runs",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 }
               ]
             },
@@ -1076,19 +1312,27 @@
               "tasks": [
                 {
                   "id": "lehr-maintenance",
-                  "count_ids": ["lehr_resets_completed"]
+                  "count_ids": ["lehr_resets_completed"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Supporting"
                 },
                 {
                   "id": "pinal-garden-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Eat Local Initiative:Garden"
                 },
                 {
                   "id": "regen-lot-clean-and-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Community Housing Initiative:Land improvements"
                 },
                 {
                   "id": "transport-and-supply-runs",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Transportation Contractors",
+                  "class": "Community Resilience Initiative"
                 }
               ]
             },
@@ -1097,23 +1341,33 @@
               "tasks": [
                 {
                   "id": "plant-propagation",
-                  "count_ids": ["plants_propagated"]
+                  "count_ids": ["plants_propagated"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-planting",
-                  "count_ids": ["trees_planted"]
+                  "count_ids": ["trees_planted"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-removal",
-                  "count_ids": ["trees_removed"]
+                  "count_ids": ["trees_removed"],
+                  "gl_account": "Other Contractors",
+                  "class": "Community Resilience Initiative:Tree removal"
                 },
                 {
                   "id": "water-harvesting",
-                  "count_ids": ["water_capacity_added"]
+                  "count_ids": ["water_capacity_added"],
+                  "gl_account": "Water harvesting Labor",
+                  "class": "Community Resilience Initiative:Water harvesting"
                 },
                 {
                   "id": "garden-support",
-                  "count_ids": ["grow_space_added"]
+                  "count_ids": ["grow_space_added"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Supporting"
                 }
               ]
             },
@@ -1122,7 +1376,9 @@
               "tasks": [
                 {
                   "id": "paid-training",
-                  "count_ids": ["certifications_earned"]
+                  "count_ids": ["certifications_earned"],
+                  "gl_account": "Other Contractors",
+                  "class": "Team Development"
                 }
               ]
             },
@@ -1131,7 +1387,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": null
                 }
               ]
             }
@@ -1154,23 +1412,33 @@
               "tasks": [
                 {
                   "id": "plant-propagation",
-                  "count_ids": ["plants_propagated"]
+                  "count_ids": ["plants_propagated"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-planting",
-                  "count_ids": ["trees_planted"]
+                  "count_ids": ["trees_planted"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-removal",
-                  "count_ids": ["trees_removed"]
+                  "count_ids": ["trees_removed"],
+                  "gl_account": "Other Contractors",
+                  "class": "Community Resilience Initiative:Tree removal"
                 },
                 {
                   "id": "water-harvesting",
-                  "count_ids": ["water_capacity_added"]
+                  "count_ids": ["water_capacity_added"],
+                  "gl_account": "Water harvesting Labor",
+                  "class": "Community Resilience Initiative:Water harvesting"
                 },
                 {
                   "id": "garden-support",
-                  "count_ids": ["grow_space_added"]
+                  "count_ids": ["grow_space_added"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Supporting"
                 }
               ]
             },
@@ -1179,7 +1447,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": null
                 }
               ]
             },
@@ -1188,51 +1458,75 @@
               "tasks": [
                 {
                   "id": "hosting-open-hours",
-                  "count_ids": ["people_helped_open_hours"]
+                  "count_ids": ["people_helped_open_hours"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Open Hours"
                 },
                 {
                   "id": "cooking-monday-breakfast",
-                  "count_ids": ["meals_cooked"]
+                  "count_ids": ["meals_cooked"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "hosting-monday-breakfast",
-                  "count_ids": ["people_at_events_hosted"]
+                  "count_ids": ["people_at_events_hosted"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "serving-monday-dinner",
-                  "count_ids": ["meals_served"]
+                  "count_ids": ["meals_served"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Monday Breakfast Service"
                 },
                 {
                   "id": "cooking-wednesday-dinner",
-                  "count_ids": ["meals_cooked"]
+                  "count_ids": ["meals_cooked"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "serving-wednesday-dinner",
-                  "count_ids": ["meals_served"]
+                  "count_ids": ["meals_served"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "hosting-wednesday-dinner",
-                  "count_ids": ["people_at_events_hosted"]
+                  "count_ids": ["people_at_events_hosted"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Wednesday Dinner Service"
                 },
                 {
                   "id": "hosting-special-event",
-                  "count_ids": ["people_at_events_hosted", "special_events_hosted"]
+                  "count_ids": ["people_at_events_hosted", "special_events_hosted"],
+                  "gl_account": "Event Support",
+                  "class": "Leo's:Special Event"
                 },
                 {
                   "id": "leos-internal-meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": "Leo's"
                 },
                 {
                   "id": "leos-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Leo's"
                 },
                 {
                   "id": "leos-marketing",
-                  "count_ids": ["flyers_posted"]
+                  "count_ids": ["flyers_posted"],
+                  "gl_account": "Graphic Design & Marketing Support",
+                  "class": "Marketing"
                 },
                 {
                   "id": "leos-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": "Leo's"
                 }
               ]
             },
@@ -1241,31 +1535,45 @@
               "tasks": [
                 {
                   "id": "eat-local-forum-event-assistance",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Event Support",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 },
                 {
                   "id": "full-moon-garden-party-event-support",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Event Support",
+                  "class": "Eat Local Initiative:Full Moon Garden Party"
                 },
                 {
                   "id": "green-thumb-warriors-event-support",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Green Thumb Warrior Guide",
+                  "class": "Eat Local Initiative:Green Thumb Warriors"
                 },
                 {
                   "id": "gleaning",
-                  "count_ids": ["food_gleaned"]
+                  "count_ids": ["food_gleaned"],
+                  "gl_account": "Gleaning and Food processing Labor",
+                  "class": "Eat Local Initiative:Gleaning"
                 },
                 {
                   "id": "food-processing",
-                  "count_ids": ["food_processed"]
+                  "count_ids": ["food_processed"],
+                  "gl_account": "Gleaning and Food processing Labor",
+                  "class": "Eat Local Initiative:Food processing"
                 },
                 {
                   "id": "eat-local-marketing",
-                  "count_ids": ["flyers_posted"]
+                  "count_ids": ["flyers_posted"],
+                  "gl_account": "Graphic Design & Marketing Support",
+                  "class": "Marketing"
                 },
                 {
                   "id": "lehr-reset",
                   "count_ids": ["lehrs_reset", "soil_harvested"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Resetting",
                   "flat_rate": {
                     "count_id": "lehrs_reset",
                     "cents_per_unit": 14000
@@ -1273,23 +1581,33 @@
                 },
                 {
                   "id": "garden-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Eat Local Initiative:Garden"
                 },
                 {
                   "id": "lehr-maintenance",
-                  "count_ids": ["lehr_homes_supported"]
+                  "count_ids": ["lehr_homes_supported"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Supporting"
                 },
                 {
                   "id": "eat-local-grower-support",
-                  "count_ids": ["growers_supported"]
+                  "count_ids": ["growers_supported"],
+                  "gl_account": "Other Contractors",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 },
                 {
                   "id": "lehr-installation",
-                  "count_ids": ["lehrs_installed"]
+                  "count_ids": ["lehrs_installed"],
+                  "gl_account": "LEHR garden building",
+                  "class": "Eat Local Initiative:LEHR Purchasing"
                 },
                 {
                   "id": "eat-local-network-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 }
               ]
             },
@@ -1302,7 +1620,9 @@
                     "homes_cleaned",
                     "in_home_meals_made",
                     "people_helped_domestic_support"
-                  ]
+                  ],
+                  "gl_account": "Domestic Support",
+                  "class": "Community Health Initiative:Domestic Support"
                 },
                 {
                   "id": "transportation-service",
@@ -1312,11 +1632,15 @@
                     "miles_driven",
                     "resource_appointments_driven",
                     "rides_dispatched"
-                  ]
+                  ],
+                  "gl_account": "Transportation Contractors",
+                  "class": "Community Health Initiative:Transportation Service"
                 },
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Community Health Labor",
+                  "class": "Community Health Initiative:CHW Services"
                 }
               ]
             }
@@ -1339,15 +1663,21 @@
               "tasks": [
                 {
                   "id": "residential-fuel-reduction",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 },
                 {
                   "id": "municipal-fuel-reduction",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 },
                 {
                   "id": "dump-runs",
-                  "count_ids": ["trailer_loads_removed"]
+                  "count_ids": ["trailer_loads_removed"],
+                  "gl_account": "Fire prevention Labor",
+                  "class": "Community Resilience Initiative:Wildfire risk reduction"
                 }
               ]
             },
@@ -1356,15 +1686,21 @@
               "tasks": [
                 {
                   "id": "pinal-garden-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Eat Local Initiative:Garden"
                 },
                 {
                   "id": "regen-lot-clean-and-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Community Housing Initiative:Land improvements"
                 },
                 {
                   "id": "lehr-reset",
                   "count_ids": ["lehrs_reset"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Resetting",
                   "flat_rate": {
                     "count_id": "lehrs_reset",
                     "cents_per_unit": 14000
@@ -1372,7 +1708,9 @@
                 },
                 {
                   "id": "leos-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Leo's"
                 }
               ]
             },
@@ -1381,23 +1719,33 @@
               "tasks": [
                 {
                   "id": "plant-propagation",
-                  "count_ids": ["plants_propagated"]
+                  "count_ids": ["plants_propagated"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-planting",
-                  "count_ids": ["trees_planted"]
+                  "count_ids": ["trees_planted"],
+                  "gl_account": "Propagation and planting Labor",
+                  "class": "Community Resilience Initiative:Planting and propagation"
                 },
                 {
                   "id": "tree-removal",
-                  "count_ids": ["trees_removed"]
+                  "count_ids": ["trees_removed"],
+                  "gl_account": "Other Contractors",
+                  "class": "Community Resilience Initiative:Tree removal"
                 },
                 {
                   "id": "water-harvesting",
-                  "count_ids": ["water_capacity_added"]
+                  "count_ids": ["water_capacity_added"],
+                  "gl_account": "Water harvesting Labor",
+                  "class": "Community Resilience Initiative:Water harvesting"
                 },
                 {
                   "id": "garden-support",
-                  "count_ids": ["grow_space_added"]
+                  "count_ids": ["grow_space_added"],
+                  "gl_account": "LEHR garden maintenance & Support",
+                  "class": "Eat Local Initiative:LEHR Supporting"
                 }
               ]
             },
@@ -1406,7 +1754,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Other Contractors",
+                  "class": "Community Resilience Initiative"
                 }
               ]
             }
@@ -1430,19 +1780,27 @@
               "tasks": [
                 {
                   "id": "leos-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Leo's"
                 },
                 {
                   "id": "garden-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Eat Local Initiative:Garden"
                 },
                 {
                   "id": "vehicle-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": null
                 },
                 {
                   "id": "other-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": null
                 }
               ]
             },
@@ -1451,7 +1809,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": null
                 }
               ]
             },
@@ -1461,6 +1821,8 @@
                 {
                   "id": "monday-breakfast-service",
                   "count_ids": ["meals_cooked", "meals_served"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Monday Breakfast Service",
                   "entry_fee": {
                     "max_cents": 20000
                   }
@@ -1468,6 +1830,8 @@
                 {
                   "id": "wednesday-dinner-service",
                   "count_ids": ["meals_cooked", "meals_served", "cakes_made"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Wednesday Dinner Service",
                   "entry_fee": {
                     "max_cents": 20000
                   },
@@ -1478,23 +1842,33 @@
                 },
                 {
                   "id": "leos-internal-meetings",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's"
                 },
                 {
                   "id": "leos-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Leo's"
                 },
                 {
                   "id": "hosting-special-event",
-                  "count_ids": ["meals_served", "special_events_hosted"]
+                  "count_ids": ["meals_served", "special_events_hosted"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Special Event"
                 },
                 {
                   "id": "leos-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": "Leo's"
                 },
                 {
                   "id": "hosting-open-hours",
-                  "count_ids": ["people_helped_open_hours"]
+                  "count_ids": ["people_helped_open_hours"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Leo's:Open Hours"
                 }
               ]
             },
@@ -1503,11 +1877,15 @@
               "tasks": [
                 {
                   "id": "eat-local-forum-event-assistance",
-                  "count_ids": ["event_attendees"]
+                  "count_ids": ["event_attendees"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Eat Local Initiative:Eat Local Network"
                 },
                 {
                   "id": "full-moon-garden-party-event-support",
                   "count_ids": ["meals_cooked", "meals_served", "generators_rented"],
+                  "gl_account": "Kitchen & Catering Labor",
+                  "class": "Eat Local Initiative:Full Moon Garden Party",
                   "entry_fee": {
                     "max_cents": 20000
                   },
@@ -1518,19 +1896,27 @@
                 },
                 {
                   "id": "gleaning",
-                  "count_ids": ["food_gleaned"]
+                  "count_ids": ["food_gleaned"],
+                  "gl_account": "Gleaning and Food processing Labor",
+                  "class": "Eat Local Initiative:Gleaning"
                 },
                 {
                   "id": "food-processing",
-                  "count_ids": ["food_processed"]
+                  "count_ids": ["food_processed"],
+                  "gl_account": "Gleaning and Food processing Labor",
+                  "class": "Eat Local Initiative:Food processing"
                 },
                 {
                   "id": "garden-maintenance",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Maintenance Labor",
+                  "class": "Eat Local Initiative:Garden"
                 },
                 {
                   "id": "eat-local-network-other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": null,
+                  "class": "Eat Local Initiative"
                 }
               ]
             }
@@ -1553,7 +1939,9 @@
               "tasks": [
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Community Health Labor",
+                  "class": "Community Health Initiative"
                 }
               ]
             },
@@ -1566,7 +1954,9 @@
                     "homes_cleaned",
                     "in_home_meals_made",
                     "people_helped_domestic_support"
-                  ]
+                  ],
+                  "gl_account": "Domestic Support",
+                  "class": "Community Health Initiative:Domestic Support"
                 },
                 {
                   "id": "transportation-service",
@@ -1577,19 +1967,42 @@
                     "resource_appointments_driven",
                     "rides_dispatched"
                   ],
+                  "gl_account": "Transportation Contractors",
+                  "class": "Community Health Initiative:Transportation Service",
                   "trip_fee": {
                     "miles_count_id": "miles_driven",
+                    "gas_gl_account": "Fuel - transportation service",
                     "tiers": [
-                      { "from_miles": 1, "to_miles": 30, "fee_cents": 2000 },
-                      { "from_miles": 31, "to_miles": 60, "fee_cents": 4000, "gas_cents": 2000 },
-                      { "from_miles": 61, "to_miles": 160, "fee_cents": 6000, "gas_cents": 4000 },
-                      { "from_miles": 161, "fee_cents": 8000, "gas_cents": 6000 }
+                      {
+                        "from_miles": 1,
+                        "to_miles": 30,
+                        "fee_cents": 2000
+                      },
+                      {
+                        "from_miles": 31,
+                        "to_miles": 60,
+                        "fee_cents": 4000,
+                        "gas_cents": 2000
+                      },
+                      {
+                        "from_miles": 61,
+                        "to_miles": 160,
+                        "fee_cents": 6000,
+                        "gas_cents": 4000
+                      },
+                      {
+                        "from_miles": 161,
+                        "fee_cents": 8000,
+                        "gas_cents": 6000
+                      }
                     ]
                   }
                 },
                 {
                   "id": "other",
-                  "count_ids": []
+                  "count_ids": [],
+                  "gl_account": "Community Health Labor",
+                  "class": "Community Health Initiative:CHW Services"
                 }
               ]
             }
