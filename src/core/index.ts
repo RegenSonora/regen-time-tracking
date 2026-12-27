@@ -1,6 +1,8 @@
 // Pure rules (CLAUDE.md rule 4). Screens, storage and file writers import from here.
 export * from './canonical';
+export * from './coding';
 export * from './counts';
+export * from './daily-log';
 export * from './fingerprint';
 export * from './invoice';
 export * from './invoice-number';

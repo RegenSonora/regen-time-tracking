@@ -227,7 +227,7 @@ describe('invoice with service fees (decision 0043)', () => {
   it('fingerprints and verifies at the current canonical version; a changed fee breaks it', async () => {
     const result = await createInvoice(ccInput([dinner, dinnerLowered, party]));
     if (!result.ok) throw new Error(result.reason);
-    expect(result.invoice.canonical_version).toBe(7);
+    expect(result.invoice.canonical_version).toBe(8);
     expect(await verifyFingerprint(result.invoice)).toBe(true);
     const tampered = structuredClone(result.invoice);
     const lowered = must(tampered.entries.find((e) => e.entry_date === '2026-11-11'));

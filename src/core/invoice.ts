@@ -3,7 +3,7 @@ import { quarterUnitsText, sumCounts } from './counts';
 import { CANONICAL_VERSION, fingerprintOf, type FingerprintedInvoice } from './fingerprint';
 import { formatInvoiceNumber, normalizeInitials, takeNumber } from './invoice-number';
 import { flatAmountCents, formatDollars, formatQuarters, lineAmountCents, sumCents } from './money';
-import { entryFees, entryTrip, flatRates, tierLabel, tripFees } from './roles';
+import { entryFees, entryTrip, flatRates, taskCodes, tierLabel, tripFees } from './roles';
 import { sharesMatch } from './task-split';
 import { checkEntryTimes, entryDateOf, parseIso } from './time';
 import type {
@@ -162,6 +162,8 @@ export function buildInvoiceDraft(input: InvoiceInput): InvoiceDraftResult {
           core_competency: task.core_competency,
           quarters: s.quarters,
           ...(isUnbilled(e.budget_line_id, s.task_id) && { billed: false as const }),
+          // Frozen here so a later roles file can't recode a past invoice (decision 0049).
+          ...taskCodes(input.role, source.id, e.budget_line_id, s.task_id),
         };
       }),
       budget_line_id: line.id,
@@ -173,6 +175,7 @@ export function buildInvoiceDraft(input: InvoiceInput): InvoiceDraftResult {
           task_id: trip.task_id,
           fee_cents: trip.tier.fee_cents,
           gas_cents: trip.tier.gas_cents ?? 0,
+          gas_gl_account: trips.get(e.budget_line_id)?.get(trip.task_id)?.gas_gl_account ?? null,
         },
       }),
       notes: e.notes,

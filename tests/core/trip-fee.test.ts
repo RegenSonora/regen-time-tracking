@@ -254,9 +254,25 @@ describe('invoice with trip fees (decision 0045)', () => {
 
   it("freezes each entry's trip with its fee and gas; others have none", () => {
     const byDate = new Map(invoice.entries.map((e) => [e.entry_date, e.trip]));
-    expect(byDate.get('2026-11-03')).toEqual({ task_id: DRIVE, fee_cents: 4000, gas_cents: 2000 });
-    expect(byDate.get('2026-11-06')).toEqual({ task_id: DRIVE, fee_cents: 2000, gas_cents: 0 });
-    expect(byDate.get('2026-11-07')).toEqual({ task_id: DRIVE, fee_cents: 2000, gas_cents: 0 });
+    const gas_gl_account = 'Fuel - transportation service';
+    expect(byDate.get('2026-11-03')).toEqual({
+      task_id: DRIVE,
+      fee_cents: 4000,
+      gas_cents: 2000,
+      gas_gl_account,
+    });
+    expect(byDate.get('2026-11-06')).toEqual({
+      task_id: DRIVE,
+      fee_cents: 2000,
+      gas_cents: 0,
+      gas_gl_account,
+    });
+    expect(byDate.get('2026-11-07')).toEqual({
+      task_id: DRIVE,
+      fee_cents: 2000,
+      gas_cents: 0,
+      gas_gl_account,
+    });
     expect(byDate.get('2026-11-04')).toBeUndefined();
     expect(byDate.get('2026-11-09')).toBeUndefined();
   });
@@ -323,10 +339,10 @@ describe('invoice with trip fees (decision 0045)', () => {
     expect(none.total_cents).toBe(0);
   });
 
-  it('fingerprints and verifies at canonical v7; a changed trip or gas row breaks it', async () => {
+  it('fingerprints and verifies at canonical v8; a changed trip or gas row breaks it', async () => {
     const result = await createInvoice(cccInput([trip45, trip100, domestic]));
     if (!result.ok) throw new Error(result.reason);
-    expect(result.invoice.canonical_version).toBe(7);
+    expect(result.invoice.canonical_version).toBe(8);
     expect(await verifyFingerprint(result.invoice)).toBe(true);
     for (const edit of [
       (i: typeof result.invoice) => (must(i.trip_lines?.[0]).amount_cents = 2000),

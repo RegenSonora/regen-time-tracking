@@ -264,6 +264,10 @@ export interface InvoiceTaskShare {
   quarters: number;
   /** false: a flat-rate task, its hours tracked, not billed. Absent means billed (decision 0039). */
   billed?: false;
+  /** The GL account its pay goes to; null: the office codes it. Absent before decision 0049. */
+  gl_account?: string | null;
+  /** The class its pay goes to; null: the office codes it. Absent before decision 0049. */
+  class?: string | null;
 }
 
 /** An entry as frozen into an invoice, with the names it was billed under. */
@@ -294,6 +298,8 @@ export interface InvoiceEntryTrip {
   fee_cents: number;
   /** 0 when the tier has no gas. */
   gas_cents: number;
+  /** The GL account of the gas; its class is the trip task's. Absent before decision 0049. */
+  gas_gl_account?: string | null;
 }
 
 export interface InvoiceLine {

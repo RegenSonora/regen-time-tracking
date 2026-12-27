@@ -157,8 +157,18 @@ describe('several tasks per entry (decision 0024)', () => {
         task_name: 'Client check in',
         core_competency: 'Interpersonal & Relationship-Building',
         quarters: 4,
+        // No role on the phone: the office codes it (decision 0049).
+        gl_account: null,
+        class: null,
       },
-      { task_id: 'outreach', task_name: 'Outreach', core_competency: 'Outreach', quarters: 2 },
+      {
+        task_id: 'outreach',
+        task_name: 'Outreach',
+        core_competency: 'Outreach',
+        quarters: 2,
+        gl_account: null,
+        class: null,
+      },
     ]);
   });
 
@@ -191,10 +201,10 @@ describe('several tasks per entry (decision 0024)', () => {
     }
   });
 
-  it('new invoices use the current canonical form (v7) and verify', async () => {
+  it('new invoices use the current canonical form (v8) and verify', async () => {
     const result = await createInvoice(splitSampleInput());
     if (!result.ok) throw new Error(result.reason);
-    expect(result.invoice.canonical_version).toBe(7);
+    expect(result.invoice.canonical_version).toBe(8);
     expect(await verifyFingerprint(result.invoice)).toBe(true);
   });
 });
@@ -543,11 +553,11 @@ describe('certification text by role (decision 0031)', () => {
     expect(result.invoice.nte).toEqual({ state: 'none' });
   });
 
-  it('a new timesheet freezes the employee text and seals it with form v7', async () => {
+  it('a new timesheet freezes the employee text and seals it with form v8', async () => {
     const result = await createInvoice(sampleInput({ role: employee }));
     if (!result.ok) throw new Error(result.reason);
     expect(result.invoice.source.certification_text).toBe(tisupp.employee_certification_text);
-    expect(result.invoice.canonical_version).toBe(7);
+    expect(result.invoice.canonical_version).toBe(8);
   });
 });
 

@@ -116,6 +116,23 @@ export function roleDefaultLine(
   return lastId !== null && lines.some((l) => l.id === lastId) ? lastId : null;
 }
 
+/**
+ * The GL account and class a role's task on a line is paid under (decision 0049). Null where the
+ * office codes it by hand: a blank in the roles file, a task the role doesn't list, or no role.
+ */
+export function taskCodes(
+  role: Pick<Role, 'funding'> | null | undefined,
+  sourceId: string,
+  lineId: string,
+  taskId: string,
+): { gl_account: string | null; class: string | null } {
+  const task = role?.funding
+    .find((f) => f.source_id === sourceId)
+    ?.budget_lines.find((l) => l.id === lineId)
+    ?.tasks.find((t) => t.id === taskId);
+  return { gl_account: task?.gl_account ?? null, class: task?.class ?? null };
+}
+
 /** The task ids the role lists under a line, in role order. */
 export function roleTaskIds(role: Role, sourceId: string, lineId: string): string[] {
   return roleLine(role, sourceId, lineId)?.tasks.map((t) => t.id) ?? [];
@@ -269,6 +286,18 @@ export function invoiceCounts(
     });
   }
   return listed;
+}
+
+/**
+ * Page 1's counts from decision 0049 on: this period's highest value first. Ties keep the order
+ * given, the shared list's. A quarter-step count compares by its real value (10 is 2.5).
+ */
+export function countsByPeriod(rows: readonly InvoiceCount[]): InvoiceCount[] {
+  const value = (row: InvoiceCount) => (row.step === 'quarter' ? row.period / 4 : row.period);
+  return rows
+    .map((row, i) => ({ row, i }))
+    .sort((a, b) => value(b.row) - value(a.row) || a.i - b.i)
+    .map(({ row }) => row);
 }
 
 /** A source whose suggested rate differs from the rate in Settings after a role change (0030). */

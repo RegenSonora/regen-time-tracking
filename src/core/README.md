@@ -15,7 +15,7 @@ Pure rules: money, time, rounding, overlap, page-splitting, invoice, counter and
 | `invoice-number.ts`              | `<INITIALS>-<YYYY>-<NNN>`, shared counter, starting number                                                          | §6, decision 0005        |
 | `counts.ts`                      | Summing counts, merging custom counts                                                                               | §5, §6                   |
 | `invoice.ts`                     | Invoice draft (preview) and finished invoice: lines, NTE tracker, counts, snapshot                                  | §6, decision 0002        |
-| `timesheet.ts`                   | Timesheet pages: 7 dates per page, rows, joined notes, totals                                                       | §7, decisions 0002, 0003 |
+| `timesheet.ts`                   | Past records' timesheet grid: 7 dates per page, rows, joined notes                                                  | §7, decisions 0002, 0003 |
 | `rate-change.ts`                 | What the rate change dialog must say                                                                                | §4                       |
 | `summary.ts`                     | Home's not-yet-invoiced count, hours and amount, rounded like the invoice                                           | §5, §6                   |
 | `picks.ts`                       | Recent tasks first, default budget line, picks kept when an entry changes source                                    | §5, decision 0008        |
@@ -24,6 +24,8 @@ Pure rules: money, time, rounding, overlap, page-splitting, invoice, counter and
 | `stats.ts`                       | My stats: invoiced hours, hrs needed for the raise and for CHW Cert eligibility                                     | §5, decision 0026        |
 | `work-hours.ts`                  | Work Hours Report: invoiced hours per form row with dates, past three years                                         | decision 0026            |
 | `my-tasks.ts`                    | My Tasks: office tasks with priority, own tasks, status and notes, Home's "N of M done"                             | decision 0041            |
-| `canonical.ts`, `fingerprint.ts` | Canonical JSON and SHA-256 fingerprint, versioned (v1 to v7)                                                        | §7, rule 8               |
+| `coding.ts`                      | Pay by GL account and class: each task share's pay, page 1's rows, blanks for the office to code                    | §6, decision 0049        |
+| `daily-log.ts`                   | The daily log: one row per task per day with notes, hours, pay and amount                                           | §7, decision 0049        |
+| `canonical.ts`, `fingerprint.ts` | Canonical JSON and SHA-256 fingerprint, versioned (v1 to v8)                                                        | §7, rule 8               |
 
-Tests live in `tests/core/`. `tests/core/golden/fingerprint-v1.json` to `fingerprint-v7.json` pin canonical forms v1 to v7: never edit them; add a new canonical version instead. v1 golden invoices are checked after the data v3 upgrade.
+Tests live in `tests/core/`. `tests/core/golden/fingerprint-v1.json` to `fingerprint-v8.json` pin canonical forms v1 to v8: never edit them; add a new canonical version instead. v1 golden invoices are checked after the data v3 upgrade.
