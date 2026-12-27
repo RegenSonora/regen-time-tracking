@@ -4,7 +4,8 @@ import { textWidth } from '../../src/files/pdf/fonts';
 import { qrMatrix } from '../../src/files/qr/matrix';
 import { qrPayloadV1 } from '../../src/files/qr/payload';
 import { countDefs, findTestRole, tisupp } from '../core/fixtures/wireframe-sample';
-import { invoiceFrom, sampleInvoice } from './helpers';
+// These are the files of records made before decision 0049; `coded-files.test.ts` has today's.
+import { legacyInvoiceFrom as invoiceFrom, legacySampleInvoice as sampleInvoice } from './helpers';
 
 async function sha256(bytes: Uint8Array<ArrayBuffer>): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
@@ -69,12 +70,14 @@ describe('page 1 as shapes, for the picture (decision 0018)', () => {
     // Re-pinned for decision 0043: canonical v6 and the entry log's fee column.
     // Re-pinned for decision 0045: canonical v7 and the entry log's trip_fee and
     // gas_reimbursement columns.
+    // Decision 0049: this record is as canonical v7 made it. Its PDF and timesheet CSV are
+    // byte for byte what they were; only the entry log is re-pinned, for its four new columns.
     const invoice = await invoiceFrom({ source: { ...tisupp, version: 1 } });
     const files = buildInvoiceFiles(invoice, tisupp, countDefs);
     expect(await Promise.all(files.map((f) => sha256(f.bytes)))).toEqual([
       'd3c53796ce2dae7528831a7e987e5ee9418095e1c1285b75405a42f8ed64577e',
       '3fae907289d8aef29f796a799226582037bf9b0ac43255d12b1e8e5658c6f64b',
-      'b22508e928797ce34bd6d4767a2c5cd4f687da0f1a3c4e7aebac0f7f9ddf7873',
+      'ebd3d26aaaa06a7edd8a9a3ac6579b75d8491feb8a7bc331ea7a999ef49dca35',
     ]);
   });
 });

@@ -188,9 +188,17 @@
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["id", "count_ids"],
+                  "required": ["id", "count_ids", "gl_account", "class"],
                   "properties": {
                     "id": { "$ref": "#/$defs/slug" },
+                    "gl_account": {
+                      "description": "The QuickBooks GL account this task's pay goes to, printed on page 1. null: the office codes it by hand (decision 0049).",
+                      "$ref": "#/$defs/code"
+                    },
+                    "class": {
+                      "description": "The QuickBooks class this task's pay goes to, as its full name with its parent, e.g. \"Leo's:Open Hours\". null: the office codes it by hand (decision 0049).",
+                      "$ref": "#/$defs/code"
+                    },
                     "count_ids": {
                       "description": "Counts this task shows, by id from the shared list. May be empty.",
                       "type": "array",
@@ -209,8 +217,12 @@
                       "description": "Pay each entry with this task as one trip, by the entry's miles: the tier the miles fall in sets the trip fee and any gas reimbursement. The task's hours are tracked, not billed. Contractor roles only (decision 0045).",
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["miles_count_id", "tiers"],
+                      "required": ["miles_count_id", "gas_gl_account", "tiers"],
                       "properties": {
+                        "gas_gl_account": {
+                          "description": "The GL account of the trips' gas reimbursement; its class is the task's. null: the office codes it by hand (decision 0049).",
+                          "$ref": "#/$defs/code"
+                        },
                         "miles_count_id": {
                           "description": "The task's count that holds the trip's miles.",
                           "type": "string"
@@ -253,6 +265,13 @@
           }
         }
       }
+    },
+    "code": {
+      "description": "A GL account or class name, or null when the office codes it by hand.",
+      "anyOf": [
+        { "type": "string", "minLength": 1, "pattern": "^\\S(.*\\S)?$" },
+        { "type": "null" }
+      ]
     },
     "cents": {
       "description": "Money in whole cents.",

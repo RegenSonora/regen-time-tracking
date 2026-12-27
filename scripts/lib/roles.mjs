@@ -8,8 +8,8 @@ import { readJson } from './json.mjs';
 
 /**
  * @typedef {{ from_miles: number, to_miles?: number, fee_cents: number, gas_cents?: number }} TripTier
- * @typedef {{ miles_count_id: string, tiers: TripTier[] }} TripFee
- * @typedef {{ id: string, count_ids: string[], flat_rate?: { count_id: string, cents_per_unit: number }, entry_fee?: { max_cents: number }, trip_fee?: TripFee }} RoleTask
+ * @typedef {{ miles_count_id: string, gas_gl_account: string | null, tiers: TripTier[] }} TripFee
+ * @typedef {{ id: string, count_ids: string[], gl_account: string | null, class: string | null, flat_rate?: { count_id: string, cents_per_unit: number }, entry_fee?: { max_cents: number }, trip_fee?: TripFee }} RoleTask
  * @typedef {{ id: string, tasks: RoleTask[] }} RoleLine
  * @typedef {{ after_quarters: number, rate_cents: number }} RateStep
  * @typedef {{ source_id: string, nte_cents?: number, rate_step?: RateStep, ends?: string,

@@ -6,12 +6,15 @@ import { checkRoles, checkRolesData, makeRolesValidator } from '../../scripts/li
 interface RoleTask {
   id: string;
   count_ids: string[];
+  gl_account: string | null;
+  class: string | null;
   flat_rate?: { count_id: string; cents_per_unit: number };
   entry_fee?: { max_cents: number };
   trip_fee?: TripFee;
 }
 interface TripFee {
   miles_count_id: string;
+  gas_gl_account: string | null;
   tiers: { from_miles: number; to_miles?: number; fee_cents: number; gas_cents?: number }[];
 }
 interface RoleLine {
@@ -348,6 +351,13 @@ const GENERALIST_LINES: [string, [string, string[]][]][] = [
   ],
 ];
 
+/** A funding entry's lines with only each task's id and counts, as the role maps list them. */
+const plainLines = (funding: Funding | undefined) =>
+  funding?.budget_lines.map((l) => ({
+    id: l.id,
+    tasks: l.tasks.map((t) => ({ id: t.id, count_ids: t.count_ids })),
+  }));
+
 describe('roles file (roles plan Part 2, decisions 0027, 0029)', () => {
   it('matches the schema', () => {
     expect(validate(rolesFile)).toEqual([]);
@@ -425,10 +435,10 @@ describe('roles file (roles plan Part 2, decisions 0027, 0029)', () => {
         tasks: CHW_TRAINEE_TASKS.map(([id, labels]) => ({ id, count_ids: countIds(labels) })),
       },
     ];
-    expect(role('CHW-TC01').funding[0]?.budget_lines).toEqual(expected);
-    expect(role('CHW-TE01').funding[0]?.budget_lines).toEqual(expected);
+    expect(plainLines(role('CHW-TC01').funding[0])).toEqual(expected);
+    expect(plainLines(role('CHW-TE01').funding[0])).toEqual(expected);
     // The same line and tasks on Regen General Operating (decision 0036).
-    expect(role('CHW-TE01').funding[1]?.budget_lines).toEqual(expected);
+    expect(plainLines(role('CHW-TE01').funding[1])).toEqual(expected);
   });
 
   it('Resilience Team Lead bills Regen General Operating at $22.00 with no raise or NTE', () => {
@@ -440,7 +450,7 @@ describe('roles file (roles plan Part 2, decisions 0027, 0029)', () => {
     expect(funding?.rate_cents).toBe(2200);
     expect(funding?.rate_step).toBeUndefined();
     expect(funding?.nte_cents).toBeUndefined();
-    expect(funding?.budget_lines).toEqual(
+    expect(plainLines(funding)).toEqual(
       TEAM_LEAD_LINES.map(([id, tasks]) => ({
         id,
         tasks: tasks.map(([task, labels]) => ({ id: task, count_ids: countIds(labels) })),
@@ -606,6 +616,7 @@ describe('roles file (roles plan Part 2, decisions 0027, 0029)', () => {
         'transportation-service',
         {
           miles_count_id: 'miles_driven',
+          gas_gl_account: 'Fuel - transportation service',
           tiers: [
             { from_miles: 1, to_miles: 30, fee_cents: 2000 },
             { from_miles: 31, to_miles: 60, fee_cents: 4000, gas_cents: 2000 },
@@ -1075,5 +1086,86 @@ describe('build checks against the source files (roles plan R1)', () => {
         drive(f).entry_fee = { max_cents: 500 };
       }),
     ).toContain(`${at}: trip_fee can't be combined with flat_rate or entry_fee`);
+  });
+});
+
+describe('GL accounts and classes (decision 0049)', () => {
+  /** Chris's sheet of December 26, 2026: role code, budget line, task, GL account, class. */
+  const sheet = readJson(join(root, 'tests', 'scripts', 'fixtures', 'gl-codes.json')) as [
+    string,
+    string,
+    string,
+    string | null,
+    string | null,
+  ][];
+  type Named = { id: string; name: string };
+  const names = (source: SourceFile, list: 'tasks' | 'budget_lines') =>
+    new Map((source[list] as Named[]).map((x) => [x.id, x.name]));
+  /** Every role task as the sheet names it: "code|budget line|task" → [GL account, class]. */
+  const shipped = (sourceId: string) => {
+    const source = sources.find((s) => s.id === sourceId) as SourceFile;
+    const lines = names(source, 'budget_lines');
+    const tasks = names(source, 'tasks');
+    const out = new Map<string, [string | null, string | null]>();
+    for (const r of rolesFile.roles)
+      for (const f of r.funding.filter((x) => x.source_id === sourceId))
+        for (const l of f.budget_lines)
+          for (const t of l.tasks)
+            out.set([r.code, lines.get(l.id), tasks.get(t.id)].join('|'), [t.gl_account, t.class]);
+    return out;
+  };
+
+  it('gives every Regen General Operating task the codes of the sheet, blanks included', () => {
+    // The sheet puts these two tasks under lines of their own; the app keeps them under
+    // Community Care Work (decisions 0038, 0045).
+    const moved = new Set(['Domestic support', 'Transportation Service']);
+    const expected = new Map(
+      sheet.map(([code, line, task, gl, cls]) => [
+        [code, moved.has(line) ? 'Community Care Work' : line, task].join('|'),
+        [gl, cls] as [string | null, string | null],
+      ]),
+    );
+    expect(sheet).toHaveLength(144);
+    expect(expected.size).toBe(144);
+    expect(shipped('regen-general-operating')).toEqual(expected);
+  });
+
+  it('leaves the blanks of the sheet blank: 2 GL accounts and 6 classes', () => {
+    const codes = [...shipped('regen-general-operating').values()];
+    expect(codes.filter(([gl]) => gl === null)).toHaveLength(2);
+    expect(codes.filter(([, cls]) => cls === null)).toHaveLength(6);
+  });
+
+  it('gives TISUPP no codes: the office codes all of it', () => {
+    const codes = [...shipped('tisupp').values()];
+    expect(codes).toHaveLength(53);
+    for (const pair of codes) expect(pair).toEqual([null, null]);
+  });
+
+  it('uses the names Chris settled on', () => {
+    const all = new Set([...shipped('regen-general-operating').values()].flat());
+    expect(all).toContain('Salaries: Community Health Worker Trainee');
+    expect(all).toContain('Community Health Initiative:CHW Resource development');
+    expect([...all].some((c) => c?.includes('developmnet'))).toBe(false);
+  });
+
+  it('needs both keys on every task, and a gas account on every trip fee', () => {
+    const copy = structuredClone(rolesFile);
+    const task = copy.roles[0]?.funding[0]?.budget_lines[0]?.tasks[0] as Partial<RoleTask>;
+    delete task.gl_account;
+    expect(validate(copy).join('\n')).toContain("must have required property 'gl_account'");
+    delete task.class;
+    expect(validate(copy).join('\n')).toContain("must have required property 'class'");
+    const empty = structuredClone(rolesFile);
+    (empty.roles[0]?.funding[0]?.budget_lines[0]?.tasks[0] as RoleTask).class = ' ';
+    expect(validate(empty)).not.toEqual([]);
+    const trips = structuredClone(rolesFile);
+    const drive = trips.roles
+      .flatMap((r) => r.funding)
+      .flatMap((f) => f.budget_lines)
+      .flatMap((l) => l.tasks)
+      .find((t) => t.trip_fee) as RoleTask;
+    delete (drive.trip_fee as Partial<TripFee>).gas_gl_account;
+    expect(validate(trips).join('\n')).toContain("must have required property 'gas_gl_account'");
   });
 });

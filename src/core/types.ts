@@ -130,6 +130,10 @@ export interface RoleTask {
   id: string;
   /** Counts this task shows, by id from the shared list. */
   count_ids: string[];
+  /** The GL account this task's pay goes to; null or absent: the office codes it (0049). */
+  gl_account?: string | null;
+  /** The class this task's pay goes to, by its full name; null or absent: the office codes it. */
+  class?: string | null;
   /** Paid by this count instead of by the hour; the task's hours are tracked, not billed (0039). */
   flat_rate?: FlatRate;
   /** A service fee per entry, up to max_cents; the task's hours are tracked, not billed (0043). */
@@ -142,6 +146,8 @@ export interface RoleTask {
 export interface TripFee {
   /** The task's count that holds the trip's miles. */
   miles_count_id: string;
+  /** The GL account of the trips' gas; its class is the task's (decision 0049). */
+  gas_gl_account?: string | null;
   /** From 1 mile up with no gaps; only the last tier has no to_miles. */
   tiers: TripTier[];
 }
@@ -258,6 +264,10 @@ export interface InvoiceTaskShare {
   quarters: number;
   /** false: a flat-rate task, its hours tracked, not billed. Absent means billed (decision 0039). */
   billed?: false;
+  /** The GL account its pay goes to; null: the office codes it. Absent before decision 0049. */
+  gl_account?: string | null;
+  /** The class its pay goes to; null: the office codes it. Absent before decision 0049. */
+  class?: string | null;
 }
 
 /** An entry as frozen into an invoice, with the names it was billed under. */
@@ -288,6 +298,8 @@ export interface InvoiceEntryTrip {
   fee_cents: number;
   /** 0 when the tier has no gas. */
   gas_cents: number;
+  /** The GL account of the gas; its class is the trip task's. Absent before decision 0049. */
+  gas_gl_account?: string | null;
 }
 
 export interface InvoiceLine {

@@ -1,7 +1,9 @@
 // Entry log CSV (SPEC §7, decisions 0001, 0024 and 0029): one header row and one row per task share
 // of each entry, the same columns for every invoice and timesheet so files combine. One column per
 // count in the roles file, in list order. Dollar amounts per entry only where an entry sets its
-// own pay: the service fee (0043) and the trip fee and gas (0045).
+// own pay: the service fee (0043) and the trip fee and gas (0045). From decision 0049 on, each row
+// also has its GL account, class and amount; they are blank for records made before it.
+import { hasCoding, sharePayCents, sharePays, type SharePay } from '../../core/coding';
 import { quarterUnitsText } from '../../core/counts';
 import { formatCentsPlain, formatQuarters } from '../../core/money';
 import { pausedSeconds, rawSeconds } from '../../core/time';
@@ -29,7 +31,19 @@ const LEADING_COLUMNS = [
   'fee',
   'trip_fee',
   'gas_reimbursement',
+  'gl_account',
+  'class',
+  'amount',
+  'gas_gl_account',
 ] as const;
+
+const NO_PAY: SharePay = {
+  hourly_cents: 0,
+  fee_cents: null,
+  trip_cents: null,
+  gas_cents: null,
+  flat: [],
+};
 
 /** The columns after the counts. */
 const TRAILING_COLUMNS = ['other_counts', 'notes', 'created_at', 'updated_at'] as const;
@@ -55,12 +69,19 @@ export function durationText(seconds: number): string {
  * flat-rate task's share goes in `unbilled_hours` instead (decision 0039). Times
  * repeat on every part; counts and notes are on part 1 only, so they add up too. A count cell
  * is blank unless the entry has a value above 0.
+ *
+ * `amount` is the row's pay under its `gl_account` and `class`: by the hour, its service fee, its
+ * trip fee and its flat-rate counts. Gas is apart, in `gas_reimbursement` under `gas_gl_account`.
+ * `amount` and `gas_reimbursement` together add up to the invoice total. A blank code is one the
+ * office codes by hand (decision 0049).
  */
 export function entriesCsv(
   invoice: Invoice,
   countDefs: readonly CountDef[],
 ): Uint8Array<ArrayBuffer> {
   const rate = formatCentsPlain(invoice.rate_cents);
+  const coded = hasCoding(invoice);
+  const pays = coded ? sharePays(invoice) : null;
   const rows = invoice.entries.flatMap((e) =>
     e.tasks.map((t, i) => {
       const first = i === 0;
@@ -70,6 +91,7 @@ export function entriesCsv(
         return c.step === 'quarter' ? quarterUnitsText(n) : String(n);
       };
       const unbilled = t.billed === false;
+      const pay = pays?.get(e.id)?.[i];
       return [
         invoice.number,
         invoice.fingerprint,
@@ -94,6 +116,14 @@ export function entriesCsv(
         ...(e.trip?.task_id === t.task_id
           ? [formatCentsPlain(e.trip.fee_cents), formatCentsPlain(e.trip.gas_cents)]
           : ['', '']),
+        ...(coded
+          ? [
+              t.gl_account ?? '',
+              t.class ?? '',
+              formatCentsPlain(sharePayCents(pay ?? NO_PAY)),
+              e.trip?.task_id === t.task_id ? (e.trip.gas_gl_account ?? '') : '',
+            ]
+          : ['', '', '', '']),
         ...countDefs.map((c) => count(c)),
         first ? e.counts.other.map((o) => `${o.label}=${String(o.value)}`).join('; ') : '',
         first ? e.notes : '',

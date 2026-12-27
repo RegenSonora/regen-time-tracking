@@ -1,6 +1,7 @@
 // Past invoices (SPEC §6, decisions 0007, 0012, 0031): every invoice or timesheet on the phone,
-// newest first. Tapping one re-creates its files to share again.
-import { formatDollars } from '../../core';
+// newest first. Tapping one re-creates its files to share again. A timesheet shows its hours, and
+// from decision 0049 on its gross wages too.
+import { formatDollars, hasCoding } from '../../core';
 import { hoursLabel, paperWord } from '../format';
 import { dateRange } from '../../files/text';
 import { Page } from '../components';
@@ -32,10 +33,12 @@ export function PastInvoices() {
                   <span class="entry-top">
                     <span>{inv.source.code}</span>
                     <span class="entry-hours">
-                      {/* Timesheets show no dollar amounts (decision 0031). */}
-                      {inv.kind === 'timesheet'
-                        ? hoursLabel(inv.total_quarters)
-                        : formatDollars(inv.total_cents)}
+                      {/* Timesheets made before decision 0049 show no dollar amounts (0031). */}
+                      {inv.kind !== 'timesheet'
+                        ? formatDollars(inv.total_cents)
+                        : hasCoding(inv)
+                          ? `${hoursLabel(inv.total_quarters)} · ${formatDollars(inv.total_cents)}`
+                          : hoursLabel(inv.total_quarters)}
                     </span>
                   </span>
                   <span class="entry-task">{inv.number}</span>

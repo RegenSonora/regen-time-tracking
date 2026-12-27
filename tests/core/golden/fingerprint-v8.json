@@ -1,0 +1,465 @@
+[
+  {
+    "name": "Catering: a service fee with cakes, coded hours, a blank class and a blank GL account",
+    "invoice": {
+      "id": "00000000-0000-4000-8000-000000000801",
+      "number": "CC-2026-004",
+      "sequence": 4,
+      "kind": "invoice",
+      "role": {
+        "id": "r-cc01",
+        "code": "R-CC01",
+        "name": "Regen Catering Contractor",
+        "employment": "contractor",
+        "chw": false
+      },
+      "source": {
+        "id": "regen-general-operating",
+        "code": "REGEN-GO",
+        "name": "Regen General Operating",
+        "version": 6,
+        "certification_text": "I certify that the services listed were performed on the dates shown on the attached timesheet pages, the hours are accurate, and no participant names are included."
+      },
+      "chw": {
+        "name": "Carmen Cruz",
+        "initials": "CC",
+        "mailing_address": ""
+      },
+      "invoice_date": "2026-12-19",
+      "period_start": "2026-12-16",
+      "period_end": "2026-12-18",
+      "rate_cents": 2000,
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000800",
+          "start": "2026-12-16T14:00:00-07:00",
+          "stop": "2026-12-16T20:00:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-16",
+          "quarters": 24,
+          "tasks": [
+            {
+              "task_id": "wednesday-dinner-service",
+              "task_name": "Wednesday dinner service",
+              "core_competency": null,
+              "quarters": 24,
+              "billed": false,
+              "gl_account": "Kitchen & Catering Labor",
+              "class": "Leo's:Wednesday Dinner Service"
+            }
+          ],
+          "budget_line_id": "leos",
+          "budget_line_name": "Leo's",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 0,
+              "applications_completed": 0,
+              "cakes_made": 2,
+              "meals_served": 88
+            },
+            "other": []
+          },
+          "fees": {
+            "wednesday-dinner-service": 20000
+          },
+          "notes": "Tamales",
+          "created_at": "2026-12-16T14:00:00-07:00",
+          "updated_at": "2026-12-16T14:00:00-07:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000801",
+          "start": "2026-12-17T08:00:00-07:00",
+          "stop": "2026-12-17T11:00:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-17",
+          "quarters": 12,
+          "tasks": [
+            {
+              "task_id": "gleaning",
+              "task_name": "Gleaning",
+              "core_competency": null,
+              "quarters": 12,
+              "gl_account": "Gleaning and Food processing Labor",
+              "class": "Eat Local Initiative:Gleaning"
+            }
+          ],
+          "budget_line_id": "eat-local-network",
+          "budget_line_name": "Eat Local Network",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 0,
+              "applications_completed": 0
+            },
+            "other": []
+          },
+          "fees": {},
+          "notes": "",
+          "created_at": "2026-12-17T08:00:00-07:00",
+          "updated_at": "2026-12-17T08:00:00-07:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000802",
+          "start": "2026-12-18T08:00:00-07:00",
+          "stop": "2026-12-18T09:30:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-18",
+          "quarters": 6,
+          "tasks": [
+            {
+              "task_id": "vehicle-maintenance",
+              "task_name": "Vehicle maintenance",
+              "core_competency": null,
+              "quarters": 6,
+              "gl_account": "Maintenance Labor",
+              "class": null
+            }
+          ],
+          "budget_line_id": "maintenance-labor",
+          "budget_line_name": "Maintenance labor",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 0,
+              "applications_completed": 0
+            },
+            "other": []
+          },
+          "fees": {},
+          "notes": "",
+          "created_at": "2026-12-18T08:00:00-07:00",
+          "updated_at": "2026-12-18T08:00:00-07:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000803",
+          "start": "2026-12-18T10:00:00-07:00",
+          "stop": "2026-12-18T11:00:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-18",
+          "quarters": 4,
+          "tasks": [
+            {
+              "task_id": "leos-other",
+              "task_name": "Leo's other",
+              "core_competency": null,
+              "quarters": 4,
+              "gl_account": null,
+              "class": "Leo's"
+            }
+          ],
+          "budget_line_id": "leos",
+          "budget_line_name": "Leo's",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 0,
+              "applications_completed": 0
+            },
+            "other": []
+          },
+          "fees": {},
+          "notes": "Moved tables",
+          "created_at": "2026-12-18T10:00:00-07:00",
+          "updated_at": "2026-12-18T10:00:00-07:00"
+        }
+      ],
+      "lines": [
+        {
+          "budget_line_id": "maintenance-labor",
+          "budget_line_name": "Maintenance labor",
+          "quarters": 6,
+          "rate_cents": 2000,
+          "amount_cents": 3000
+        },
+        {
+          "budget_line_id": "leos",
+          "budget_line_name": "Leo's",
+          "quarters": 4,
+          "rate_cents": 2000,
+          "amount_cents": 2000
+        },
+        {
+          "budget_line_id": "eat-local-network",
+          "budget_line_name": "Eat Local Network",
+          "quarters": 12,
+          "rate_cents": 2000,
+          "amount_cents": 6000
+        }
+      ],
+      "flat_lines": [
+        {
+          "budget_line_id": "leos",
+          "budget_line_name": "Leo's",
+          "task_id": "wednesday-dinner-service",
+          "task_name": "Wednesday dinner service",
+          "count_id": "cakes_made",
+          "count_label": "Cakes made",
+          "units_quarters": 8,
+          "cents_per_unit": 2500,
+          "amount_cents": 5000
+        }
+      ],
+      "fee_lines": [
+        {
+          "budget_line_id": "leos",
+          "budget_line_name": "Leo's",
+          "task_id": "wednesday-dinner-service",
+          "task_name": "Wednesday dinner service",
+          "entries": 1,
+          "max_cents": 20000,
+          "amount_cents": 20000
+        }
+      ],
+      "trip_lines": [],
+      "gas_lines": [],
+      "total_quarters": 22,
+      "unbilled_quarters": 24,
+      "total_cents": 36000,
+      "counts_period": {
+        "values": {
+          "contacts": 0,
+          "referrals_given": 0,
+          "referral_followups": 0,
+          "rides_provided": 0,
+          "applications_completed": 0,
+          "cakes_made": 2,
+          "meals_served": 88
+        },
+        "other": []
+      },
+      "counts_all_time": {
+        "values": {
+          "contacts": 0,
+          "referrals_given": 0,
+          "referral_followups": 0,
+          "rides_provided": 0,
+          "applications_completed": 0,
+          "cakes_made": 2,
+          "meals_served": 88
+        },
+        "other": []
+      },
+      "count_defs": [
+        {
+          "id": "meals_served",
+          "label": "Meals served"
+        },
+        {
+          "id": "cakes_made",
+          "label": "Cakes made"
+        }
+      ],
+      "nte": {
+        "state": "none"
+      },
+      "canonical_version": 8,
+      "created_at": "2026-12-19T09:00:00-07:00",
+      "updated_at": "2026-12-19T09:00:00-07:00",
+      "fingerprint": "e21d1b48487f3dd85dfa91837daaa4d69af03efdb3a7f41fe3b82ad931e81a9b"
+    },
+    "canonical": "{\"chw\":{\"initials\":\"CC\",\"mailing_address\":\"\",\"name\":\"Carmen Cruz\"},\"entries\":[{\"breaks\":[],\"budget_line_id\":\"leos\",\"budget_line_name\":\"Leo's\",\"counts\":{\"other\":[],\"values\":{\"cakes_made\":2,\"meals_served\":88}},\"entry_date\":\"2026-12-16\",\"fees\":{\"wednesday-dinner-service\":20000},\"id\":\"00000000-0000-4000-8000-000000000800\",\"notes\":\"Tamales\",\"quarters\":24,\"start\":\"2026-12-16T14:00:00-07:00\",\"stop\":\"2026-12-16T20:00:00-07:00\",\"tasks\":[{\"billed\":false,\"class\":\"Leo's:Wednesday Dinner Service\",\"core_competency\":null,\"gl_account\":\"Kitchen & Catering Labor\",\"quarters\":24,\"task_id\":\"wednesday-dinner-service\",\"task_name\":\"Wednesday dinner service\"}],\"trip\":null},{\"breaks\":[],\"budget_line_id\":\"eat-local-network\",\"budget_line_name\":\"Eat Local Network\",\"counts\":{\"other\":[],\"values\":{}},\"entry_date\":\"2026-12-17\",\"fees\":{},\"id\":\"00000000-0000-4000-8000-000000000801\",\"notes\":\"\",\"quarters\":12,\"start\":\"2026-12-17T08:00:00-07:00\",\"stop\":\"2026-12-17T11:00:00-07:00\",\"tasks\":[{\"billed\":true,\"class\":\"Eat Local Initiative:Gleaning\",\"core_competency\":null,\"gl_account\":\"Gleaning and Food processing Labor\",\"quarters\":12,\"task_id\":\"gleaning\",\"task_name\":\"Gleaning\"}],\"trip\":null},{\"breaks\":[],\"budget_line_id\":\"maintenance-labor\",\"budget_line_name\":\"Maintenance labor\",\"counts\":{\"other\":[],\"values\":{}},\"entry_date\":\"2026-12-18\",\"fees\":{},\"id\":\"00000000-0000-4000-8000-000000000802\",\"notes\":\"\",\"quarters\":6,\"start\":\"2026-12-18T08:00:00-07:00\",\"stop\":\"2026-12-18T09:30:00-07:00\",\"tasks\":[{\"billed\":true,\"class\":null,\"core_competency\":null,\"gl_account\":\"Maintenance Labor\",\"quarters\":6,\"task_id\":\"vehicle-maintenance\",\"task_name\":\"Vehicle maintenance\"}],\"trip\":null},{\"breaks\":[],\"budget_line_id\":\"leos\",\"budget_line_name\":\"Leo's\",\"counts\":{\"other\":[],\"values\":{}},\"entry_date\":\"2026-12-18\",\"fees\":{},\"id\":\"00000000-0000-4000-8000-000000000803\",\"notes\":\"Moved tables\",\"quarters\":4,\"start\":\"2026-12-18T10:00:00-07:00\",\"stop\":\"2026-12-18T11:00:00-07:00\",\"tasks\":[{\"billed\":true,\"class\":\"Leo's\",\"core_competency\":null,\"gl_account\":null,\"quarters\":4,\"task_id\":\"leos-other\",\"task_name\":\"Leo's other\"}],\"trip\":null}],\"fee_lines\":[{\"amount_cents\":20000,\"budget_line_id\":\"leos\",\"budget_line_name\":\"Leo's\",\"entries\":1,\"max_cents\":20000,\"task_id\":\"wednesday-dinner-service\",\"task_name\":\"Wednesday dinner service\"}],\"flat_lines\":[{\"amount_cents\":5000,\"budget_line_id\":\"leos\",\"budget_line_name\":\"Leo's\",\"cents_per_unit\":2500,\"count_id\":\"cakes_made\",\"count_label\":\"Cakes made\",\"task_id\":\"wednesday-dinner-service\",\"task_name\":\"Wednesday dinner service\",\"units_quarters\":8}],\"gas_lines\":[],\"id\":\"00000000-0000-4000-8000-000000000801\",\"invoice_date\":\"2026-12-19\",\"kind\":\"invoice\",\"lines\":[{\"amount_cents\":3000,\"budget_line_id\":\"maintenance-labor\",\"budget_line_name\":\"Maintenance labor\",\"quarters\":6,\"rate_cents\":2000},{\"amount_cents\":2000,\"budget_line_id\":\"leos\",\"budget_line_name\":\"Leo's\",\"quarters\":4,\"rate_cents\":2000},{\"amount_cents\":6000,\"budget_line_id\":\"eat-local-network\",\"budget_line_name\":\"Eat Local Network\",\"quarters\":12,\"rate_cents\":2000}],\"number\":\"CC-2026-004\",\"period_end\":\"2026-12-18\",\"period_start\":\"2026-12-16\",\"rate_cents\":2000,\"role\":{\"chw\":false,\"code\":\"R-CC01\",\"employment\":\"contractor\",\"id\":\"r-cc01\",\"name\":\"Regen Catering Contractor\"},\"sequence\":4,\"source\":{\"certification_text\":\"I certify that the services listed were performed on the dates shown on the attached timesheet pages, the hours are accurate, and no participant names are included.\",\"code\":\"REGEN-GO\",\"id\":\"regen-general-operating\",\"name\":\"Regen General Operating\",\"version\":6},\"total_cents\":36000,\"total_quarters\":22,\"trip_lines\":[],\"unbilled_quarters\":24,\"v\":8}",
+    "fingerprint": "e21d1b48487f3dd85dfa91837daaa4d69af03efdb3a7f41fe3b82ad931e81a9b"
+  },
+  {
+    "name": "Community Care: a 45-mile trip with gas, and Domestic support hours",
+    "invoice": {
+      "id": "00000000-0000-4000-8000-000000000802",
+      "number": "CC-2026-004",
+      "sequence": 4,
+      "kind": "invoice",
+      "role": {
+        "id": "r-ccc01",
+        "code": "R-CCC01",
+        "name": "Community Care Contractor",
+        "employment": "contractor",
+        "chw": false
+      },
+      "source": {
+        "id": "regen-general-operating",
+        "code": "REGEN-GO",
+        "name": "Regen General Operating",
+        "version": 6,
+        "certification_text": "I certify that the services listed were performed on the dates shown on the attached timesheet pages, the hours are accurate, and no participant names are included."
+      },
+      "chw": {
+        "name": "Carmen Cruz",
+        "initials": "CC",
+        "mailing_address": ""
+      },
+      "invoice_date": "2026-12-19",
+      "period_start": "2026-12-14",
+      "period_end": "2026-12-15",
+      "rate_cents": 2000,
+      "entries": [
+        {
+          "id": "00000000-0000-4000-8000-000000000804",
+          "start": "2026-12-14T08:00:00-07:00",
+          "stop": "2026-12-14T09:30:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-14",
+          "quarters": 6,
+          "tasks": [
+            {
+              "task_id": "transportation-service",
+              "task_name": "Transportation service",
+              "core_competency": null,
+              "quarters": 6,
+              "billed": false,
+              "gl_account": "Transportation Contractors",
+              "class": "Community Health Initiative:Transportation Service"
+            }
+          ],
+          "budget_line_id": "community-care-work",
+          "budget_line_name": "Community Care Work",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 1,
+              "applications_completed": 0,
+              "miles_driven": 45
+            },
+            "other": []
+          },
+          "fees": {},
+          "trip": {
+            "task_id": "transportation-service",
+            "fee_cents": 4000,
+            "gas_cents": 2000,
+            "gas_gl_account": "Fuel - transportation service"
+          },
+          "notes": "",
+          "created_at": "2026-12-14T08:00:00-07:00",
+          "updated_at": "2026-12-14T08:00:00-07:00"
+        },
+        {
+          "id": "00000000-0000-4000-8000-000000000805",
+          "start": "2026-12-15T13:00:00-07:00",
+          "stop": "2026-12-15T15:00:00-07:00",
+          "breaks": [],
+          "entry_date": "2026-12-15",
+          "quarters": 8,
+          "tasks": [
+            {
+              "task_id": "domestic-support",
+              "task_name": "Domestic support",
+              "core_competency": null,
+              "quarters": 8,
+              "gl_account": "Domestic Support",
+              "class": "Community Health Initiative:Domestic Support"
+            }
+          ],
+          "budget_line_id": "community-care-work",
+          "budget_line_name": "Community Care Work",
+          "counts": {
+            "values": {
+              "contacts": 0,
+              "referrals_given": 0,
+              "referral_followups": 0,
+              "rides_provided": 0,
+              "applications_completed": 0,
+              "homes_cleaned": 1
+            },
+            "other": []
+          },
+          "fees": {},
+          "notes": "",
+          "created_at": "2026-12-15T13:00:00-07:00",
+          "updated_at": "2026-12-15T13:00:00-07:00"
+        }
+      ],
+      "lines": [
+        {
+          "budget_line_id": "community-care-work",
+          "budget_line_name": "Community Care Work",
+          "quarters": 8,
+          "rate_cents": 2000,
+          "amount_cents": 4000
+        }
+      ],
+      "flat_lines": [],
+      "fee_lines": [],
+      "trip_lines": [
+        {
+          "budget_line_id": "community-care-work",
+          "budget_line_name": "Community Care Work",
+          "task_id": "transportation-service",
+          "task_name": "Transportation service",
+          "from_miles": 31,
+          "to_miles": 60,
+          "trips": 1,
+          "fee_cents": 4000,
+          "amount_cents": 4000
+        }
+      ],
+      "gas_lines": [
+        {
+          "budget_line_id": "community-care-work",
+          "budget_line_name": "Community Care Work",
+          "amount_cents": 2000
+        }
+      ],
+      "total_quarters": 8,
+      "unbilled_quarters": 6,
+      "total_cents": 10000,
+      "counts_period": {
+        "values": {
+          "contacts": 0,
+          "referrals_given": 0,
+          "referral_followups": 0,
+          "rides_provided": 1,
+          "applications_completed": 0,
+          "miles_driven": 45,
+          "homes_cleaned": 1
+        },
+        "other": []
+      },
+      "counts_all_time": {
+        "values": {
+          "contacts": 0,
+          "referrals_given": 0,
+          "referral_followups": 0,
+          "rides_provided": 1,
+          "applications_completed": 0,
+          "miles_driven": 45,
+          "homes_cleaned": 1
+        },
+        "other": []
+      },
+      "count_defs": [
+        {
+          "id": "rides_provided",
+          "label": "Rides provided"
+        },
+        {
+          "id": "homes_cleaned",
+          "label": "Homes cleaned"
+        },
+        {
+          "id": "miles_driven",
+          "label": "Miles driven",
+          "unit": "mi"
+        }
+      ],
+      "nte": {
+        "state": "none"
+      },
+      "canonical_version": 8,
+      "created_at": "2026-12-19T09:00:00-07:00",
+      "updated_at": "2026-12-19T09:00:00-07:00",
+      "fingerprint": "ca4266c3a52c00d4e5a2c9219a4fb7371a6861d8fc15dde0e6aa4df85dcd71f9"
+    },
+    "canonical": "{\"chw\":{\"initials\":\"CC\",\"mailing_address\":\"\",\"name\":\"Carmen Cruz\"},\"entries\":[{\"breaks\":[],\"budget_line_id\":\"community-care-work\",\"budget_line_name\":\"Community Care Work\",\"counts\":{\"other\":[],\"values\":{\"miles_driven\":45,\"rides_provided\":1}},\"entry_date\":\"2026-12-14\",\"fees\":{},\"id\":\"00000000-0000-4000-8000-000000000804\",\"notes\":\"\",\"quarters\":6,\"start\":\"2026-12-14T08:00:00-07:00\",\"stop\":\"2026-12-14T09:30:00-07:00\",\"tasks\":[{\"billed\":false,\"class\":\"Community Health Initiative:Transportation Service\",\"core_competency\":null,\"gl_account\":\"Transportation Contractors\",\"quarters\":6,\"task_id\":\"transportation-service\",\"task_name\":\"Transportation service\"}],\"trip\":{\"fee_cents\":4000,\"gas_cents\":2000,\"gas_gl_account\":\"Fuel - transportation service\",\"task_id\":\"transportation-service\"}},{\"breaks\":[],\"budget_line_id\":\"community-care-work\",\"budget_line_name\":\"Community Care Work\",\"counts\":{\"other\":[],\"values\":{\"homes_cleaned\":1}},\"entry_date\":\"2026-12-15\",\"fees\":{},\"id\":\"00000000-0000-4000-8000-000000000805\",\"notes\":\"\",\"quarters\":8,\"start\":\"2026-12-15T13:00:00-07:00\",\"stop\":\"2026-12-15T15:00:00-07:00\",\"tasks\":[{\"billed\":true,\"class\":\"Community Health Initiative:Domestic Support\",\"core_competency\":null,\"gl_account\":\"Domestic Support\",\"quarters\":8,\"task_id\":\"domestic-support\",\"task_name\":\"Domestic support\"}],\"trip\":null}],\"fee_lines\":[],\"flat_lines\":[],\"gas_lines\":[{\"amount_cents\":2000,\"budget_line_id\":\"community-care-work\",\"budget_line_name\":\"Community Care Work\"}],\"id\":\"00000000-0000-4000-8000-000000000802\",\"invoice_date\":\"2026-12-19\",\"kind\":\"invoice\",\"lines\":[{\"amount_cents\":4000,\"budget_line_id\":\"community-care-work\",\"budget_line_name\":\"Community Care Work\",\"quarters\":8,\"rate_cents\":2000}],\"number\":\"CC-2026-004\",\"period_end\":\"2026-12-15\",\"period_start\":\"2026-12-14\",\"rate_cents\":2000,\"role\":{\"chw\":false,\"code\":\"R-CCC01\",\"employment\":\"contractor\",\"id\":\"r-ccc01\",\"name\":\"Community Care Contractor\"},\"sequence\":4,\"source\":{\"certification_text\":\"I certify that the services listed were performed on the dates shown on the attached timesheet pages, the hours are accurate, and no participant names are included.\",\"code\":\"REGEN-GO\",\"id\":\"regen-general-operating\",\"name\":\"Regen General Operating\",\"version\":6},\"total_cents\":10000,\"total_quarters\":8,\"trip_lines\":[{\"amount_cents\":4000,\"budget_line_id\":\"community-care-work\",\"budget_line_name\":\"Community Care Work\",\"fee_cents\":4000,\"from_miles\":31,\"task_id\":\"transportation-service\",\"task_name\":\"Transportation service\",\"to_miles\":60,\"trips\":1}],\"unbilled_quarters\":6,\"v\":8}",
+    "fingerprint": "ca4266c3a52c00d4e5a2c9219a4fb7371a6861d8fc15dde0e6aa4df85dcd71f9"
+  }
+]

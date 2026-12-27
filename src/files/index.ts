@@ -1,12 +1,11 @@
 // The three invoice or timesheet files (SPEC §7). Pure: an invoice in, bytes out. Re-creating a
 // past invoice's files from stored data gives the same bytes, for the same roles file (SPEC §6).
-import { paginateTimesheet } from '../core/timesheet';
 import type { CountDef, FundingSourceConfig, Invoice } from '../core/types';
 import { entriesCsv } from './csv/entries-csv';
 import { timesheetCsv } from './csv/timesheet-csv';
 import { entriesCsvName, pdfName, timesheetCsvName } from './names';
-import { drawInvoicePage } from './pdf/invoice-page';
-import { invoicePdf } from './pdf/invoice-pdf';
+import { drawInvoicePage, invoiceCodesPages } from './pdf/invoice-page';
+import { invoicePageCount, invoicePdf } from './pdf/invoice-pdf';
 import { LETTER, PdfPage, type Shape } from './pdf/writer';
 
 export interface InvoiceFile {
@@ -41,13 +40,19 @@ export function invoicePageShapes(
   source: Pick<FundingSourceConfig, 'tasks' | 'budget_lines'>,
 ): { width: number; height: number; shapes: Shape[] } {
   const page = new PdfPage(LETTER.width, LETTER.height);
-  drawInvoicePage(page, invoice, paginateTimesheet(invoice, source).length + 1);
+  drawInvoicePage(
+    page,
+    invoice,
+    invoicePageCount(invoice, source),
+    invoiceCodesPages(invoice).length,
+  );
   return { width: page.width, height: page.height, shapes: page.shapes };
 }
 
 export type { Shape } from './pdf/writer';
 export { pdfText, type FontName } from './pdf/fonts';
 export { pdfName, pngName, timesheetCsvName, entriesCsvName } from './names';
+export { invoicePageCount } from './pdf/invoice-pdf';
 export { entryLogColumns } from './csv/entries-csv';
 export {
   buildWorkHoursFiles,

@@ -267,9 +267,16 @@ test('an employee submits a timesheet: summary page, no amounts, supervisor line
   await page.getByRole('button', { name: 'Submit timesheet' }).click();
   await expect(heading(page, 'New timesheet')).toBeVisible();
   await expect(page.getByText('Pay rate')).toBeVisible();
-  await expect(page.getByRole('row', { name: 'Total 1.50 hrs' })).toBeVisible();
+  // An employee sees gross wages (decision 0049); TISUPP has no codes.
+  await expect(
+    page.getByRole('row', { name: /Office to code.*CHW experience hours.*1\.50 hrs.*\$30\.00/ }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('row', {
+      name: /Gross wages, before taxes and withholding.*1\.50 hrs.*\$30\.00/,
+    }),
+  ).toBeVisible();
   await expect(page.getByText('Contract limit')).toHaveCount(0);
-  await expect(page.getByText('$30.00')).toHaveCount(0);
   await expectAccessible(page, 'timesheet preview');
 
   await page.getByRole('button', { name: 'Apply signature' }).click();
@@ -295,15 +302,17 @@ test('an employee submits a timesheet: summary page, no amounts, supervisor line
   for (const expected of [
     'TIMESHEET',
     'Pay rate $20.00/hr',
-    'CHW experience hours 1.50',
-    'Total hours 1.50',
+    'Office to code (CHW experience hours) GL account Class 1.50 $30.00',
+    'Gross wages, before taxes and withholding 1.50 $30.00',
     'Contacts 1 1',
     'SUPERVISOR SIGNATURE',
     'Supervisor name',
   ]) {
     expect(page1).toContain(expected);
   }
-  expect(page1).not.toContain('$30.00');
+  expect(page1).not.toContain('Amount due');
+  expect(pdf[1]?.text).toContain('Daily log · TISUPP');
+  expect(pdf[1]?.text).toContain('Total 1.50 $30.00');
   expect(pdf[1]?.text).toContain('Employee initials');
 
   const png = await readPng(page, files?.[1]?.bytes ?? []);
@@ -377,7 +386,8 @@ test("a Certified CHW: both sources, Leo's tasks, a timesheet with no core compe
   const pdf = await readPdf(new Uint8Array(files?.[0]?.bytes ?? []));
   const page1 = pdf[0]?.text ?? '';
   expect(page1).toContain('Pay rate $25.00/hr');
-  expect(page1).toContain("Leo's 2.00");
+  expect(page1).toContain("Salaries Leo's:Monday Breakfast Service 2.00 $50.00");
+  expect(page1).toContain('Gross wages, before taxes and withholding 2.00 $50.00');
   expect(page1).toContain('hours have not been reported under any other funding source');
   expect(pdf[1]?.text).toContain('Cooking Monday breakfast');
   expect(pdf[1]?.text).not.toContain('CORE COMPETENCY');
@@ -438,9 +448,12 @@ test('a Regen Generalist: LEHR resets paid per reset, their hours tracked, not b
 
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
   await expect(
-    page.getByRole('row', { name: /Eat Local Network: 2\.5 LEHRs reset/ }),
+    page.getByRole('row', { name: /Eat Local Initiative:LEHR Resetting/ }),
   ).toContainText('$350.00');
-  await expect(page.getByText('0.50 hrs of LEHR reset tracked, not billed')).toBeVisible();
+  await expect(page.getByRole('row', { name: /Eat Local Initiative:Garden/ })).toContainText(
+    '$10.00',
+  );
+  await expect(page.getByText('0.50 h paid by the hour · 0.50 h under flat pay.')).toBeVisible();
   await expectAccessible(page, 'generalist invoice preview');
   await page.getByRole('button', { name: 'Apply signature' }).click();
   await page.getByRole('button', { name: 'Create invoice files' }).click();
@@ -450,10 +463,15 @@ test('a Regen Generalist: LEHR resets paid per reset, their hours tracked, not b
   const [files] = await sharedFiles(page);
   const pdf = await readPdf(new Uint8Array(files?.[0]?.bytes ?? []));
   const page1 = pdf[0]?.text ?? '';
-  expect(page1).toContain('Eat Local Network 0.50 $20.00 $10.00');
-  expect(page1).toContain('Eat Local Network: 2.5 LEHRs reset $140.00 $350.00');
-  expect(page1).toContain('Amount due 0.50 $360.00');
-  expect(pdf[1]?.text).toContain('LEHR reset (not billed)');
+  expect(page1).toContain(
+    'LEHR garden maintenance & Support Eat Local Initiative:LEHR Resetting 0.50 $350.00',
+  );
+  expect(page1).toContain('Maintenance Labor Eat Local Initiative:Garden 0.50 $10.00');
+  expect(page1).toContain('Amount due 1.00 $360.00');
+  expect(page1).toContain('0.50 h paid by the hour · 0.50 h under flat pay');
+  expect(pdf[1]?.text).toContain(
+    'LEHR reset Eat Local Network 2.5 LEHRs reset at $140.00 each 0.50 Flat $350.00',
+  );
   const log = parseCsv(files?.[3]?.bytes ?? []);
   const header = log[0] ?? [];
   expect(log[1]?.[header.indexOf('lehrs_reset')]).toBe('2.5');
@@ -500,7 +518,7 @@ test('a Resilience Contractor: LEHR resets on Maintenance labor, paid per reset'
   await expect(page.getByText(/1 entry · 2 hrs · \$210\.00/)).toBeVisible();
 
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
-  await expect(page.getByText('2.00 hrs of LEHR reset tracked, not billed')).toBeVisible();
+  await expect(page.getByText('0.00 h paid by the hour · 2.00 h under flat pay.')).toBeVisible();
   await page.getByRole('button', { name: 'Apply signature' }).click();
   await page.getByRole('button', { name: 'Create invoice files' }).click();
   await expect(heading(page, 'Invoice created')).toBeVisible();
@@ -509,8 +527,11 @@ test('a Resilience Contractor: LEHR resets on Maintenance labor, paid per reset'
   const [files] = await sharedFiles(page);
   const pdf = await readPdf(new Uint8Array(files?.[0]?.bytes ?? []));
   const page1 = pdf[0]?.text ?? '';
-  expect(page1).toContain('Maintenance labor: 1.5 LEHRs reset $140.00 $210.00');
-  expect(page1).toContain('Amount due 0.00 $210.00');
+  expect(page1).toContain(
+    'LEHR garden maintenance & Support Eat Local Initiative:LEHR Resetting 2.00 $210.00',
+  );
+  expect(page1).toContain('Amount due 2.00 $210.00');
+  expect(pdf[1]?.text).toContain('1.5 LEHRs reset at $140.00 each 2.00 Flat $210.00');
 });
 
 test('a Regen Catering Contractor: a lowered dinner fee, cakes, and an hourly task', async ({
@@ -561,10 +582,11 @@ test('a Regen Catering Contractor: a lowered dinner fee, cakes, and an hourly ta
   await expect(page.getByText(/1 entry · 4 hrs · \$245\.00/)).toBeVisible();
 
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
-  await expect(page.getByRole('row', { name: /Leo's: Wednesday dinner service ×1/ })).toContainText(
-    '$150.00',
+  // The dinner's fee and its cakes are one row: a count takes its task's codes (decision 0049).
+  await expect(page.getByRole('row', { name: /Leo's:Wednesday Dinner Service/ })).toContainText(
+    '$225.00',
   );
-  await expect(page.getByRole('row', { name: /Leo's: 3 Cakes made/ })).toContainText('$75.00');
+  await expect(page.getByRole('row', { name: /Maintenance Labor/ })).toContainText('$20.00');
   await expectAccessible(page, 'catering invoice preview');
   await page.getByRole('button', { name: 'Apply signature' }).click();
   await page.getByRole('button', { name: 'Create invoice files' }).click();
@@ -574,10 +596,11 @@ test('a Regen Catering Contractor: a lowered dinner fee, cakes, and an hourly ta
   const [files] = await sharedFiles(page);
   const pdf = await readPdf(new Uint8Array(files?.[0]?.bytes ?? []));
   const page1 = pdf[0]?.text ?? '';
-  expect(page1).toContain("Leo's 1.00 $20.00 $20.00");
-  expect(page1).toContain("Leo's: Wednesday dinner service ×1 up to $200.00 $150.00");
-  expect(page1).toContain("Leo's: 3 Cakes made $25.00 $75.00");
-  expect(page1).toContain('Amount due 1.00 $245.00');
+  expect(page1).toContain("Kitchen & Catering Labor Leo's:Wednesday Dinner Service 3.00 $225.00");
+  expect(page1).toContain("Maintenance Labor Leo's 1.00 $20.00");
+  expect(page1).toContain('Amount due 4.00 $245.00');
+  expect(pdf[1]?.text).toContain('3.00 Flat $150.00');
+  expect(pdf[1]?.text).toContain('3 Cakes made $25.00 each $75.00');
   const log = parseCsv(files?.[3]?.bytes ?? []);
   const header = log[0] ?? [];
   const dinnerRow = log.find((r) => r[header.indexOf('task')] === 'Wednesday dinner service');
@@ -645,17 +668,14 @@ test('a Community Care Contractor: trips paid by distance with gas, Domestic sup
   await expect(page.getByText(/3 entries · 5 hrs · \$160\.00/)).toBeVisible();
 
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
-  await expect(
-    page.getByRole('row', { name: /Community Care Work: Transportation service, 1 trip 1–30 mi/ }),
-  ).toContainText('$20.00');
-  await expect(
-    page.getByRole('row', {
-      name: /Community Care Work: Transportation service, 1 trip 61–160 mi/,
-    }),
-  ).toContainText('$60.00');
-  await expect(
-    page.getByRole('row', { name: 'Community Care Work: Gas reimbursement' }),
-  ).toContainText('$40.00');
+  // Both trips are one row; gas has its own GL account (decision 0049).
+  await expect(page.getByRole('row', { name: /Transportation Contractors/ })).toContainText(
+    '$80.00',
+  );
+  await expect(page.getByRole('row', { name: /Fuel - transportation service/ })).toContainText(
+    '$40.00',
+  );
+  await expect(page.getByRole('row', { name: /Domestic Support/ })).toContainText('$40.00');
   await expectAccessible(page, 'community care invoice preview');
   await page.getByRole('button', { name: 'Apply signature' }).click();
   await page.getByRole('button', { name: 'Create invoice files' }).click();
@@ -665,15 +685,17 @@ test('a Community Care Contractor: trips paid by distance with gas, Domestic sup
   const [files] = await sharedFiles(page);
   const pdf = await readPdf(new Uint8Array(files?.[0]?.bytes ?? []));
   const page1 = pdf[0]?.text ?? '';
-  expect(page1).toContain('Community Care Work 2.00 $20.00 $40.00');
   expect(page1).toContain(
-    'Community Care Work: Transportation service, 1 trip 1–30 mi $20.00 $20.00',
+    'Domestic Support Community Health Initiative:Domestic Support 2.00 $40.00',
   );
   expect(page1).toContain(
-    'Community Care Work: Transportation service, 1 trip 61–160 mi $60.00 $60.00',
+    'Fuel - transportation service Community Health Initiative:Transportation Service 0.00 $40.00',
   );
-  expect(page1).toContain('Community Care Work: Gas reimbursement $40.00');
-  expect(page1).toContain('Amount due 2.00 $160.00');
+  expect(page1).toContain(
+    'Transportation Contractors Community Health Initiative:Transportation Service 3.00 $80.00',
+  );
+  expect(page1).toContain('Amount due 5.00 $160.00');
+  expect(pdf[1]?.text).toContain('Gas reimbursement $40.00');
   const log = parseCsv(files?.[3]?.bytes ?? []);
   const header = log[0] ?? [];
   const tripRows = log.filter((r) => r[header.indexOf('task')] === 'Transportation service');

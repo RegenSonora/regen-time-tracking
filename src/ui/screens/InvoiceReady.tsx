@@ -1,10 +1,16 @@
 // Invoice created (SPEC §6–§8, wireframe Share): the four files, Share, and the signing steps.
 // The same screen re-shares a past invoice, re-creating its files from stored data. A timesheet
-// shows hours, not dollars, and its steps add the supervisor's signature (decision 0031). A signed
-// one says the person's signature is already on the files (decision 0046).
+// adds the supervisor's signature to its steps (decision 0031), and shows its gross wages from
+// decision 0049 on. A signed one says the person's signature is already on the files (0046).
 import { useLayoutEffect, useMemo, useState } from 'preact/hooks';
-import { formatDollars, paginateTimesheet, shortFingerprint } from '../../core';
-import { buildInvoiceFiles, invoicePageShapes, pngName, type InvoiceFile } from '../../files';
+import { formatDollars, hasCoding, shortFingerprint } from '../../core';
+import {
+  buildInvoiceFiles,
+  invoicePageCount,
+  invoicePageShapes,
+  pngName,
+  type InvoiceFile,
+} from '../../files';
 import { dateRange } from '../../files/text';
 import { findFundingSource } from '../../funding-sources';
 import { CheckIcon, Confirm, Page } from '../components';
@@ -32,7 +38,9 @@ export function InvoiceReady() {
   const files = useMemo(() => {
     if (!invoice) return null;
     const source = findFundingSource(invoice.source.id) ?? { tasks: [], budget_lines: [] };
-    const pages = paginateTimesheet(invoice, source).length;
+    // Everything after page 1: the daily log, or the grid of a record made before decision 0049.
+    const pages = invoicePageCount(invoice, source) - 1;
+    const coded = hasCoding(invoice);
     const [pdf, timesheet, entries] = buildInvoiceFiles(invoice, source, COUNT_DEFS);
     const png = pagePng(invoicePageShapes(invoice, source));
     const first = invoice.kind === 'timesheet' ? 'Timesheet summary' : 'Invoice';
@@ -43,7 +51,11 @@ export function InvoiceReady() {
       list.push({
         file: pdf,
         tag: 'PDF',
-        detail: `${first} + ${plural(pages, 'timesheet page', 'timesheet pages')}. ${
+        detail: `${first} + ${
+          coded
+            ? plural(pages, 'more page', 'more pages')
+            : plural(pages, 'timesheet page', 'timesheet pages')
+        }${coded ? ' with the daily log' : ''}. ${
           signed
             ? `Signed by you. Your ${signer} signs this or the picture.`
             : 'Sign this or the picture.'
@@ -61,7 +73,11 @@ export function InvoiceReady() {
       });
     }
     if (timesheet) {
-      list.push({ file: timesheet, tag: 'CSV', detail: 'Timesheet table, 7 dates per page' });
+      list.push({
+        file: timesheet,
+        tag: 'CSV',
+        detail: coded ? 'Daily log: each task, day by day' : 'Timesheet table, 7 dates per page',
+      });
     }
     if (entries) {
       list.push({ file: entries, tag: 'CSV', detail: 'Every entry with start and stop times' });
@@ -128,9 +144,11 @@ export function InvoiceReady() {
             {created
               ? `${plural(invoice.entries.length, 'entry is', 'entries are')} now locked.`
               : `${dateRange(invoice.period_start, invoice.period_end)} · ${
-                  timesheet
-                    ? hoursLabel(invoice.total_quarters)
-                    : formatDollars(invoice.total_cents)
+                  !timesheet
+                    ? formatDollars(invoice.total_cents)
+                    : hasCoding(invoice)
+                      ? `${hoursLabel(invoice.total_quarters)} · ${formatDollars(invoice.total_cents)}`
+                      : hoursLabel(invoice.total_quarters)
                 }`}
           </p>
         </div>

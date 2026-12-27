@@ -1,5 +1,9 @@
 // Timesheet CSV (SPEC §7, decision 0001): for people, mirrors the PDF timesheet pages. Wording
 // follows the role (decision 0034); the core competency column is for CHW roles (decision 0032).
+// Records from canonical form v8 on hold the daily log as one table (decision 0049); earlier ones
+// keep the grid, a table per page of 7 dates.
+import { hasCoding } from '../../core/coding';
+import { dailyLog } from '../../core/daily-log';
 import { formatCentsPlain, formatQuarters } from '../../core/money';
 import { paginateTimesheet } from '../../core/timesheet';
 import type { FundingSourceConfig, Invoice } from '../../core/types';
@@ -23,6 +27,46 @@ export function timesheetCsv(
     [employee ? 'Pay rate' : 'Rate', formatCentsPlain(invoice.rate_cents)],
     ['Fingerprint', invoice.fingerprint],
   ];
+  if (hasCoding(invoice)) {
+    // One row per task per day, in date order, with ISO dates and plain numbers.
+    const log = dailyLog(invoice);
+    rows.push(
+      [],
+      [
+        'Date',
+        'Task',
+        ...competency('Core competency'),
+        'Budget line',
+        'Notes',
+        'Hours',
+        'Pay',
+        'Amount',
+      ],
+    );
+    for (const row of log.rows) {
+      rows.push([
+        row.date,
+        row.detail ? `${row.name} (${row.detail})` : row.name,
+        ...competency(row.core_competency ?? ''),
+        row.budget_line_name,
+        row.notes,
+        hours(row.quarters),
+        row.pay,
+        formatCentsPlain(row.amount_cents),
+      ]);
+    }
+    rows.push([
+      'Total',
+      '',
+      ...competency(''),
+      '',
+      '',
+      hours(log.quarters),
+      '',
+      formatCentsPlain(log.amount_cents),
+    ]);
+    return csvFile(rows);
+  }
   for (const page of paginateTimesheet(invoice, source)) {
     rows.push(
       [],

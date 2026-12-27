@@ -8,9 +8,10 @@ import type { Counts, Invoice, InvoiceEntry, InvoiceTaskShare } from './types';
  * certification text and counts by id (roles plan R5, decisions 0029, 0031). v4: breaks
  * (decision 0037). v5: flat-rate rows, unbilled hours and each share's billed flag (0039).
  * v6: each entry's service fees and the fee rows (decision 0043). v7: each entry's trip, the trip
- * rows and the gas rows (decision 0045).
+ * rows and the gas rows (decision 0045). v8: each task share's GL account and class and each trip's
+ * gas GL account (decision 0049).
  */
-export const CANONICAL_VERSION = 7;
+export const CANONICAL_VERSION = 8;
 
 /** The fields an invoice is fingerprinted over: header, entries, lines, totals and rate. */
 export type FingerprintedInvoice = Omit<Invoice, 'fingerprint'>;
@@ -152,7 +153,7 @@ function countsFormV3(counts: Counts) {
  * Forms v3, v4 and v5 share this layout. v4 adds breaks; v5 adds each share's billed flag, the
  * flat-rate rows and the unbilled hours. Earlier forms' output must never change.
  */
-function formWithRole(invoice: FingerprintedInvoice, v: 3 | 4 | 5 | 6 | 7): string {
+function formWithRole(invoice: FingerprintedInvoice, v: 3 | 4 | 5 | 6 | 7 | 8): string {
   const role = invoice.role;
   return canonicalJson({
     v,
@@ -198,6 +199,7 @@ function formWithRole(invoice: FingerprintedInvoice, v: 3 | 4 | 5 | 6 | 7): stri
         core_competency: t.core_competency,
         quarters: t.quarters,
         ...(v >= 5 && { billed: t.billed !== false }),
+        ...(v >= 8 && { gl_account: t.gl_account ?? null, class: t.class ?? null }),
       })),
       budget_line_id: e.budget_line_id,
       budget_line_name: e.budget_line_name,
@@ -205,7 +207,12 @@ function formWithRole(invoice: FingerprintedInvoice, v: 3 | 4 | 5 | 6 | 7): stri
       ...(v >= 6 && { fees: { ...(e.fees ?? {}) } }),
       ...(v >= 7 && {
         trip: e.trip
-          ? { task_id: e.trip.task_id, fee_cents: e.trip.fee_cents, gas_cents: e.trip.gas_cents }
+          ? {
+              task_id: e.trip.task_id,
+              fee_cents: e.trip.fee_cents,
+              gas_cents: e.trip.gas_cents,
+              ...(v >= 8 && { gas_gl_account: e.trip.gas_gl_account ?? null }),
+            }
           : null,
       }),
       notes: e.notes,
@@ -296,6 +303,14 @@ export function canonicalFormV7(invoice: FingerprintedInvoice): string {
   return formWithRole(invoice, 7);
 }
 
+/**
+ * Canonical form v8: as v7, plus each task share's GL account and class and each trip's gas GL
+ * account (decision 0049).
+ */
+export function canonicalFormV8(invoice: FingerprintedInvoice): string {
+  return formWithRole(invoice, 8);
+}
+
 const FORMS: Record<number, (invoice: FingerprintedInvoice) => string> = {
   1: canonicalFormV1,
   2: canonicalFormV2,
@@ -304,6 +319,7 @@ const FORMS: Record<number, (invoice: FingerprintedInvoice) => string> = {
   5: canonicalFormV5,
   6: canonicalFormV6,
   7: canonicalFormV7,
+  8: canonicalFormV8,
 };
 
 /** The canonical string for the invoice's own canonical version. */

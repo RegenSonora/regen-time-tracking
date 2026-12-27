@@ -1197,6 +1197,19 @@ p {
   color: var(--fg) !important;
 }
 
+/* A row's GL account, then its class and what a blank is for (decision 0049). */
+.code-main,
+.code-sub {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.code-sub {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
 .nte {
   display: flex;
   flex-direction: column;

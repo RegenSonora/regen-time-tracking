@@ -34,10 +34,13 @@ test('create, share and re-share an invoice', async ({ page }) => {
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
   await expect(heading(page, 'New invoice')).toBeVisible();
   await expect(page.getByText(/^CC-\d{4}-001$/)).toBeVisible();
-  await expect(page.getByText('8 on 8 dates (2 timesheet pages)')).toBeVisible();
+  await expect(page.getByText('8 on 8 dates (2 PDF pages)')).toBeVisible();
   await expect(page.getByText('$20.00 / hr')).toBeVisible();
-  await expect(page.getByRole('row', { name: 'CHW referrals 8.00 hrs $160.00' })).toBeVisible();
-  await expect(page.getByRole('row', { name: 'Total 8.00 hrs $160.00' })).toBeVisible();
+  // No role on this phone: the office codes the budget line (decision 0049).
+  await expect(
+    page.getByRole('row', { name: /Office to code.*CHW referrals.*8\.00 hrs.*\$160\.00/ }),
+  ).toBeVisible();
+  await expect(page.getByRole('row', { name: /Amount due.*8\.00 hrs.*\$160\.00/ })).toBeVisible();
   await expect(page.getByText('Enter your not-to-exceed amount in Settings.')).toBeVisible();
   await expect(page.getByText('These 8 entries will be locked.')).toBeVisible();
 
@@ -67,11 +70,12 @@ test('create, share and re-share an invoice', async ({ page }) => {
     [names[3], 'text/csv'],
   ]);
   const pdf = await readPdf(new Uint8Array(first?.[0]?.bytes ?? []));
-  expect(pdf).toHaveLength(3);
-  expect(pdf[0]?.text).toContain('CHW referrals 8.00 $20.00 $160.00');
+  expect(pdf).toHaveLength(2);
+  expect(pdf[0]?.text).toContain('Office to code (CHW referrals) GL account Class 8.00 $160.00');
   expect(pdf[0]?.text).toContain('Amount due 8.00 $160.00');
-  expect(pdf[0]?.text).toContain(`${number} · Page 1 of 3`);
-  expect(pdf[1]?.text).toContain('Dates worked 1–7 of 8');
+  expect(pdf[0]?.text).toContain(`${number} · Page 1 of 2`);
+  expect(pdf[1]?.text).toContain('Daily log · TISUPP');
+  expect(pdf[1]?.text).toContain('Total 8.00 $160.00');
 
   // The picture of page 1 (decision 0018): 200 dpi, and its QR code scans.
   const png = await readPng(page, first?.[1]?.bytes ?? []);
