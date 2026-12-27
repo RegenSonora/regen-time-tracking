@@ -1,5 +1,7 @@
 # 0013 — Timesheet page that doesn't fit
 
+> **Changed by decision 0049 (December 27, 2026):** the daily log replaces the grid. Its text stays at 9 pt and notes are never cut; pages break instead. Records made before it keep this rule.
+
 - **Status:** Accepted by Chris, November 1, 2026
 - **Spec:** SPEC §7 ("PDF timesheet pages")
 

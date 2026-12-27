@@ -1,5 +1,7 @@
 # 0031 — Employee (W2) timesheets
 
+> **Changed by decision 0049 (December 27, 2026):** timesheets made from then on show dollar amounts: pay by GL account and class and gross wages on the summary page, the preview, Past timesheets and the files. Timesheets made before it keep hours only.
+
 - **Status:** Accepted by Chris, November 3, 2026
 - **Spec:** SPEC §6, §7, §8
 - **Plan:** [roles plan](../roles-plan.md), milestones R3–R5

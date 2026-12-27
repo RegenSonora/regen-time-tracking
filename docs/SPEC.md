@@ -117,6 +117,7 @@ Each funding source is a JSON file in the repo, validated against a JSON Schema 
 | R-CC01 | Regen Catering Contractor | Contractor | false | Regen General Operating · Maintenance labor, Other, Leo's, Eat Local Network (decision 0042) | $20.00 | none | none | none |
 | R-CCC01 | Community Care Contractor | Contractor | false | Regen General Operating · Other, Community Care Work (decision 0045) | none (typed at setup) | none | none | none |
 
+- **GL account and class (decision 0049):** every task of a role carries the QuickBooks GL account and class its pay goes to (`gl_account` and `class` in the roles file), from the office's sheet of December 26, 2026. A blank (`null`) is left on purpose: the office codes that work by hand. TISUPP tasks carry none. A trip fee names the GL account of its gas (`gas_gl_account`: Fuel - transportation service); the gas takes the trip task's class. Workers never see or pick a code while logging time.
 - **Service fees (decision 0043):** a role's task can carry a fee per entry (`entry_fee` in the roles file), prefilled on the Counts step and lowerable to any amount from $0.00 up to the fee, never above it. R-CC01's Monday breakfast service, Wednesday dinner service and Full Moon Garden Party event support are $200.00 each; their hours are tracked, not billed. Cakes made and Generators rented are $25.00 each on top (flat rates, whole numbers). Contractor roles only.
 - **Trip fees (decision 0045):** a role's task can be paid per trip (`trip_fee` in the roles file). Each entry with the task is one trip; its **Miles driven** picks the tier. R-CCC01's Transportation service: 1–30 mi $20.00; 31–60 mi $40.00 + $20.00 gas; 61–160 mi $60.00 + $40.00 gas; 161+ mi $80.00 + $60.00 gas. Its hours are tracked, not billed. Contractor roles only, never with another way of paying the same task.
 - **Flat-rate tasks (decision 0039):** a role's task can be paid by one of its counts instead of by the hour (`flat_rate` in the roles file). R-GC01's LEHR reset (Eat Local Network) and R-C01's (Maintenance labor, decision 0040) pay $140.00 per LEHR reset, in 0.25 steps. Its hours are tracked, not billed. Contractor roles only.
@@ -167,12 +168,13 @@ Each funding source is a JSON file in the repo, validated against a JSON Schema 
 - **Generate button:** shown only when the selected source has at least one uninvoiced entry; labelled "Generate Regen Invoice", or "Submit timesheet" when the next hours are an employee's (decisions 0025, 0031); a row under Past invoices, the same size, light green with dark gold text (decision 0026).
 - **Invoice number:** `<INITIALS>-<YYYY>-<NNN>`, for example `CC-2026-004`; timesheets use the same counter ("Timesheet CC-2026-004"). One counter shared by all funding sources. It keeps counting across years and is never reset by changing initials. YYYY is the invoice date's year.
 - **Invoice date:** the day it is generated. **Service period:** first entry date to last entry date.
-- **Lines:** one per budget line with billed hours: hours, rate, amount. Line amount = quarter-hours × rate in cents ÷ 4, rounded half up to the cent.
+- **Pay by GL account and class (decision 0049):** the preview and page 1 list one row per GL account and class, with hours and amount, for contractors and employees. Work on different budget lines with the same codes is added together, and flat pay (service fees, flat rates, trips) is included; a trip's gas is a row under its own GL account. A blank reads "Office to code" and the amount still shows: with one blank the row names its task and is never merged with another task's; with both blank there is one row per budget line. Rows with both codes come first (by GL account, then class), then one blank, then both blank. The total reads **Amount due**, or **Gross wages, before taxes and withholding** for an employee: straight time at the pay rate; overtime, taxes and withholding are payroll's. The Hours column holds every hour worked; when some pay is flat, a note says how many hours are paid by the hour and how many are under flat pay. Codes are frozen on the record when it is made.
+- **Lines (stored):** the record keeps one line per budget line with billed hours: hours, rate, amount. Line amount = quarter-hours × rate in cents ÷ 4, rounded half up to the cent. These lines, and the fee, trip, gas and flat rows below, set the total and are in the QR code; from decision 0049 on they are not printed as a table. A task's amount on a row or in the daily log comes from running totals within its budget line, so rows always add up to the total; with a rate that doesn't divide by four cents, a row can differ by one cent from hours × rate.
 - **Service-fee rows (decision 0043):** each service-fee task with fees above $0.00 gets one row per budget line after the hourly row: "Leo's: Wednesday dinner service ×2", "up to $200.00", the fees added up. Fee rows come before flat rows.
 - **Trip and gas rows (decision 0045):** after a line's fee and flat rows, one row per tier with trips: "Community Care Work: Transportation service, 2 trips 1–30 mi", "$20.00", the fees added up. Then one gas row for the line with the gas added up and no tier: "Community Care Work: Gas reimbursement".
 - **Flat-rate rows (decision 0039):** each flat-rate task with a count this period gets its own row right after its budget line's hourly row: "Eat Local Network: 2.5 LEHRs reset", rate $140.00, amount $350.00. Its hours are left out of the line's hours and noted under the total as tracked, not billed. Invoice total = sum of the hourly rows and the flat rows. Home's waiting amount counts the same way.
 - **NTE tracker (TISUPP contractors only; none on timesheets):** NTE amount; billed before this invoice (sum of earlier invoices for this source on this phone); this invoice; remaining. Over the limit: a warning only ("OVER CONTRACT LIMIT: do not pay without an amendment" on the PDF), never a block. No NTE entered: "Enter your not-to-exceed amount in Settings."
-- **Counts (decision 0029):** only counts with a value this period, each with its all-time total for this funding source on this phone (including this invoice). The record freezes the labels and units of its counts.
+- **Counts (decisions 0029, 0049):** only counts with a value this period, highest first (ties keep the shared list's order), each with its all-time total for this funding source on this phone (including this invoice). The record freezes the labels and units of its counts.
 - **Role and kind:** the record freezes its role (id, code, name, employment, `chw`) and its kind, `invoice` or `timesheet`.
 - **Signature (decision 0046):** the preview's main button is **Apply signature**; once tapped it shows the stamp and today's date and becomes **Create invoice files** (Create timesheet files), with **Undo signature**. With no signature adopted it is gray, reads "Add signature in Settings" and opens Settings. Applied before midnight and created after, nothing is created and the preview asks: "It's a new day. Apply your signature again.", so the signed date is always the invoice date. The invoice freezes the stamp and the date it was applied; neither is in the fingerprint.
 - **After generating:** the entries are locked. The app can re-create and re-share any past invoice from stored data.
@@ -183,59 +185,70 @@ One "Create invoice files" (or "Create timesheet files") action produces four fi
 
 | File | Name | Content |
 |---|---|---|
-| PDF | `<SOURCE>_<INVOICE#>_<first-date>_to_<last-date>.pdf` | Page 1 invoice (or timesheet summary) with your typed signature (decision 0046); pages 2+ timesheet. The reviewer or supervisor signs it, unless they sign the picture instead. |
+| PDF | `<SOURCE>_<INVOICE#>_<first-date>_to_<last-date>.pdf` | Page 1 invoice (or timesheet summary) with your typed signature (decision 0046); then the daily log (decision 0049). The reviewer or supervisor signs it, unless they sign the picture instead. |
 | Picture | `<SOURCE>_<INVOICE#>_invoice.png`, or `_timesheet.png` | Page 1 as a PNG, 200 dpi, with the same typed signature, for the reviewer or supervisor to sign in a photo app (decision 0018). They sign the PDF or the picture, not both. |
-| Timesheet CSV | `<SOURCE>_<INVOICE#>_timesheet.csv` | The timesheet grid, same content as the PDF pages |
-| Entry log CSV | `<SOURCE>_<INVOICE#>_entries.csv` | One row per entry, raw start and stop times |
+| Timesheet CSV | `<SOURCE>_<INVOICE#>_timesheet.csv` | The daily log, same rows as the PDF's (decision 0049) |
+| Entry log CSV | `<SOURCE>_<INVOICE#>_entries.csv` | One row per task share of each entry, raw start and stop times, GL account, class and amount |
 
 ### PDF page 1 (invoice)
 
-Title and funding source name; invoice #, invoice date, service period; From (contractor name, mailing address); Bill to (Regenerating Sonora, Inc., PO Box 154, Superior, AZ 85173); lines by budget line, flat-rate rows and amount due, with any hours tracked, not billed (decision 0039); counts with a value this period, with all-time totals and units (at most 10; decision 0029); NTE tracker (when the source has one); certification text; **Contractor** signature box and date (decision 0034), filled with the typed signature and the date it was applied (decision 0046); **Services received (reviewer)** printed name, title, signature box, date; office box: Reviewed by / Date, Approved by / Date, Payment date / Check or transaction #; QR code; fingerprint; "Page 1 of N".
+Title and funding source name; invoice #, invoice date, service period, hourly rate; From (contractor name, mailing address); Bill to (Regenerating Sonora, Inc., PO Box 154, Superior, AZ 85173); **pay by GL account and class** with hours and amount per row, then **Amount due** and the note on hours under flat pay (§6, decision 0049); counts with a value this period, highest first, with all-time totals and units (at most 10; decisions 0029, 0049); NTE tracker (when the source has one); certification text; **Contractor** signature box and date (decision 0034), filled with the typed signature and the date it was applied (decision 0046); **Services received (reviewer)** printed name, title, signature box, date; office box: Reviewed by / Date, Approved by / Date, Payment date / Check or transaction #; QR code; fingerprint; "Page 1 of N".
 
-### PDF page 1 (timesheet summary, employees; decision 0031)
+- A blank GL account or class prints "Office to code" with a line to write on, and under it "For:" and the task. A row with both blank prints "Office to code (budget line)" with a line each for GL account and class.
+- There is no budget line section. Budget line totals stay in the stored record, the QR code and the entry log CSV; each daily log row names its budget line.
+- When the rows don't fit page 1 at 8 pt or larger, page 1 says which pages list them and keeps the total, counts and signatures. The rows go on portrait pages of their own right after it, the last ending with the total.
 
-"TIMESHEET" and funding source name; timesheet #, date, service period, **Pay rate**; From (employee), Employer; hours by budget line and **Total hours**, with no rates or amounts; counts as above; the employee certification text; **Employee** signature box and date, filled as on the invoice (decision 0046), then **Supervisor signature** box, **Supervisor name** and **Date**, blank; office box: Reviewed by / Date, Approved by / Date; QR code; fingerprint; "Page 1 of N". No NTE box and no dollar amounts besides the pay rate.
+### PDF page 1 (timesheet summary, employees; decisions 0031, 0049)
 
-### PDF timesheet pages
+"TIMESHEET" and funding source name; timesheet #, date, service period, **Pay rate**; From (employee), Employer; pay by GL account and class as on the invoice, with **Gross wages, before taxes and withholding**; counts as above; the employee certification text; **Employee** signature box and date, filled as on the invoice (decision 0046), then **Supervisor signature** box, **Supervisor name** and **Date**, blank; office box: Reviewed by / Date, Approved by / Date; QR code; fingerprint; "Page 1 of N". No NTE box.
 
-- Each page holds the next **7 unique dates that have entries**. Dates with no entries get no column.
-- Rows are task + budget line pairs used on that page (a split entry adds each task share to its own row, and its notes to each of those rows); columns: Task, Core competency (CHW roles only, decision 0032), Budget line, one column per date, Total, Notes.
-- Notes from the entries combined into a row are joined.
-- A flat-rate task's row reads "(not billed)" after the task (decision 0039).
-- Under the grid: total hours per date, subtotal by budget line for the page, page total.
+### PDF daily log pages (decision 0049)
+
+Landscape, after page 1 (and any pages of GL account and class rows). The log replaces the timesheet grid: there are no date columns, and no GL account or class.
+
+- One row per task per day, in date order. The same task twice in a day is one row: hours added, notes joined with "; ". A split entry adds each task share to its own row, and its notes to each of those rows.
+- Columns: Date, Task, Notes, Hours, Pay, Amount. Under the task, in small text: its budget line, and its core competency for CHW roles (decision 0032). Notes is the widest column, 40% of the page.
+- The date ("Mon 12/14") prints once per day, and again at the top of a new page.
+- A task paid by the hour shows the rate ("$20.00/h") and its amount. A service-fee or trip task shows its hours, "Flat" and the fee. A flat-rate task with no other pay shows its hours, "Flat", its count's pay, and the count under the task ("2.5 LEHRs reset at $140.00 each").
+- A flat-rate count on a task that also has a fee, and a trip's gas, get rows of their own with no hours: "2 Cakes made", "$25.00 each"; "Gas reimbursement".
+- Text is 9 pt and never shrinks; notes are never cut. Pages break between rows, and between days when a day fits on one page. A note taller than a page runs on to the next page under "(continued)".
+- A **Total** row ends the log and matches page 1. With several pages, each also shows its **Page total**, "Part X of Y" and "Continued on page N."
 - Footer: "Contractor initials" or "Employee initials" line (decision 0034), fingerprint, invoice #, "Page X of N".
-- Header: "Dates worked A–B of C", date range, name, "Invoice # · Rate" or "Timesheet # · Pay rate".
+- Header: "Daily log" and the source code, the page's date range, name, "Invoice # · Rate" or "Timesheet # · Pay rate".
+
+### Records made before decision 0049
+
+An invoice or timesheet keeps the layout it was made with (its fingerprint's canonical form, v1 to v7): page 1 lists budget lines (hours, rate and amount for a contractor; hours only for an employee) with service-fee, flat-rate, trip and gas rows; the pages after it are a grid of the next 7 dates worked per page, with subtotals by budget line, shrinking to 7 pt before notes are cut (decision 0013); the timesheet CSV has one block per grid page and no dollar amounts (decision 0001); an employee's shows no dollar amounts besides the pay rate (decision 0031). Sharing one again gives the same PDF and timesheet CSV, byte for byte. Its entry log has the current columns, with the four added by decision 0049 blank.
 
 ### CSV rules
 
-UTF-8 with byte-order mark; ISO dates; RFC 4180 quoting; any cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe. Both CSVs carry the invoice # and full fingerprint. Hours have two decimals; the rate is in dollars with two decimals. Layouts approved by Chris on October 31, 2026 (decision 0001).
+UTF-8 with byte-order mark; ISO dates; RFC 4180 quoting; any cell starting with `=`, `+`, `-` or `@` gets a leading apostrophe. Both CSVs carry the invoice # and full fingerprint. Hours have two decimals; the rate is in dollars with two decimals. Layouts approved by Chris on October 31, 2026 (decision 0001); the timesheet CSV became the daily log, and the entry log gained four columns, on December 27, 2026 (decision 0049).
 
-### Timesheet CSV layout (for people; mirrors the PDF pages)
+### Timesheet CSV layout (for people; the daily log, decision 0049)
 
-A header block, a blank line, then one block per PDF timesheet page separated by blank lines. No dollar amounts. For employees the header block reads `Timesheet #`, `Employee` and `Pay rate` (decisions 0031, 0034); for roles with `chw: false` the Core competency column is left out (decision 0032).
+A header block, a blank line, then the daily log as one table, then a total row. Dates are ISO; hours and amounts are plain numbers with two decimals; Pay reads as on the PDF. For employees the header block reads `Timesheet #`, `Employee` and `Pay rate` (decisions 0031, 0034); for roles with `chw: false` the Core competency column is left out (decision 0032).
 
 ```
 Invoice #,CC-2026-004
-Funding source,TISUPP
+Funding source,REGEN-GO
 Contractor,Carmen Cruz
-Service period,2026-10-20,2026-10-30
+Service period,2026-12-14,2026-12-18
 Rate,20.00
 Fingerprint,<64 hex characters>
 
-Page 2 of 3
-Task,Core competency,Budget line,2026-10-20,2026-10-22,2026-10-23,2026-10-26,2026-10-27,2026-10-28,2026-10-29,Total hours,Notes
-Outreach,Outreach,Outreach and marketing,0.50,,,1.00,,1.50,,3.00,Library table
-Client follow up,Service Coordination & Navigation,CHW referrals,,,,,,,1.75,1.75,By phone
-Training / continuing education,Professional Skills & Conduct,"New CHWs: training, stipends, field hours",,0.50,0.50,,2.00,,,3.00,CHW module 3
-Total hours,,,0.50,0.50,0.50,1.00,2.00,1.50,1.75,7.75,
-
-Page 3 of 3
-Task,Core competency,Budget line,2026-10-30,Total hours,Notes
-Client check in,Interpersonal & Relationship-Building,CHW referrals,1.50,1.50,
-Total hours,,,1.50,1.50,
+Date,Task,Budget line,Notes,Hours,Pay,Amount
+2026-12-14,Monday breakfast service,Leo's,Eggs and pancakes,5.00,Flat,200.00
+2026-12-15,Leo's maintenance,Leo's,Fixed sink leak,2.50,$20.00/h,50.00
+2026-12-16,Wednesday dinner service,Leo's,,6.00,Flat,200.00
+2026-12-16,2 Cakes made,Leo's,,,$25.00 each,50.00
+2026-12-17,Gleaning,Eat Local Network,,3.00,$20.00/h,60.00
+2026-12-18,Vehicle maintenance,Maintenance labor,,1.50,$20.00/h,30.00
+2026-12-18,Leo's other,Leo's,Moved tables,1.00,$20.00/h,20.00
+Total,,,,19.00,,610.00
 ```
 
-- Page numbers, dates and rows match the PDF timesheet pages exactly; only dates worked get a column, at most 7 per page.
+- Rows match the PDF daily log exactly, in the same order. With the Core competency column, it comes after Task.
+- A flat-rate task with no other pay names its count after the task: `LEHR reset (2.5 LEHRs reset at $140.00 each)`.
 - Notes from entries combined into one row are joined with "; ".
 
 ### Entry log CSV layout (one header row, one row per task share of each entry)
@@ -261,19 +274,23 @@ Total hours,,,1.50,1.50,
 | `fee` | 150.00 | This row's service fee, as saved on the entry; blank for other tasks (decision 0043) |
 | `trip_fee` | 40.00 | The trip fee, on the trip task's row; blank for other rows (decision 0045) |
 | `gas_reimbursement` | 20.00 | The trip's gas, on the trip task's row; 0.00 when the tier has none, blank for other rows (decision 0045) |
+| `gl_account` | Kitchen & Catering Labor | The row's GL account; blank when the office codes it (decision 0049) |
+| `class` | Leo's:Wednesday Dinner Service | The row's class, by its full name; blank when the office codes it |
+| `amount` | 250.00 | The row's pay under its GL account and class: by the hour, its service fee, its trip fee and its flat-rate counts. Gas is not in it |
+| `gas_gl_account` | Fuel - transportation service | The GL account of the row's `gas_reimbursement`, under the row's class; blank for other rows |
 | one column per count id, e.g. `contacts`, … `certifications_earned` | 1 | Every count in the roles file, in list order, retired ones included; blank unless above 0 (decision 0029); quarter-step counts as decimals, e.g. 2.5 (decision 0039) |
 | `other_counts` | Food boxes=2; Library cards=1 | Custom counts joined with "; " |
 | `notes` | Met at the library table | |
 | `created_at` | ISO 8601 with offset | |
 | `updated_at` | ISO 8601 with offset | |
 
-- No per-entry dollar amount: amounts are rounded once per budget line on the invoice.
+- `amount` and `gas_reimbursement` together add up to the invoice total. Amounts are still rounded once per budget line; each row gets its share of that figure (§6). The four columns of decision 0049 are blank for records made before it.
 - Start, stop, `raw_duration` and `paused` repeat on every part of an entry. Counts, other counts and notes are on part 1 only, so the columns add up.
 - Columns are the same for every invoice and timesheet, so files can be combined. New counts are added at the end of the count columns; past invoices shared again get the current columns.
 
 ### Fingerprint and QR code
 
-- **Fingerprint:** SHA-256 over a canonical JSON form of the invoice (header, entries, lines, totals, rate). Shown short on the PDF (`3F9A-21C7`), full in both CSVs and the QR code. The canonical form is versioned and must never change silently. v1 has one task per entry; v2 (decision 0024) lists each entry's task shares; v3 (decision 0031) adds the kind, the role, the certification text and counts by id; v4 (decision 0037) adds each entry's breaks; v5 (decision 0039) adds each task share's billed flag, the flat-rate rows and the unbilled hours; v6 (decision 0043) adds each entry's service fees and the fee rows; v7 (decision 0045) adds each entry's trip, the trip rows and the gas rows. Invoices keep the version they were made with.
+- **Fingerprint:** SHA-256 over a canonical JSON form of the invoice (header, entries, lines, totals, rate). Shown short on the PDF (`3F9A-21C7`), full in both CSVs and the QR code. The canonical form is versioned and must never change silently. v1 has one task per entry; v2 (decision 0024) lists each entry's task shares; v3 (decision 0031) adds the kind, the role, the certification text and counts by id; v4 (decision 0037) adds each entry's breaks; v5 (decision 0039) adds each task share's billed flag, the flat-rate rows and the unbilled hours; v6 (decision 0043) adds each entry's service fees and the fee rows; v7 (decision 0045) adds each entry's trip, the trip rows and the gas rows; v8 (decision 0049) adds each task share's GL account and class and each trip's gas GL account. Invoices keep the version they were made with.
 - **QR code:** invoice #, period, hours and amount by budget line, fingerprint. Invoices with flat-rate rows use payload v2, which adds them (decision 0039); invoices with service-fee rows use v3, which adds those too (decision 0043); invoices with trip or gas rows use v4, which adds those as well (decision 0045). Readable after printing or scanning so a later system can match paper to data.
 
 ## 8. Signatures
@@ -308,7 +325,7 @@ Install gate (iPhone) · Setup: details, Pick your role, Your role (review) · H
 
 ## 11. Out of scope
 
-Expenses or mileage (time only, except flat-rate tasks, service fees and trip fees with their gas, decisions 0039, 0043, 0045) · "nature of the activity" field · service area · agreement # · backup and restore · server, sync or push notifications · drawn signatures, and in-app signing by reviewers, supervisors or the office · Excel export · Spanish · logo (slot only) · supplemental invoices for retroactive raises · contractor onboarding documents.
+Expenses or mileage (time only, except flat-rate tasks, service fees and trip fees with their gas, decisions 0039, 0043, 0045) · "nature of the activity" field · service area · agreement # · backup and restore · server, sync or push notifications · drawn signatures, and in-app signing by reviewers, supervisors or the office · Excel export · Spanish · logo (slot only) · supplemental invoices for retroactive raises · contractor onboarding documents · a QuickBooks upload file (later; the office types from page 1 for now, decision 0049) · overtime, taxes and withholding on timesheets.
 
 ## 12. Open questions (ask Chris before building the affected part)
 

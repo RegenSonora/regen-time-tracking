@@ -125,15 +125,17 @@ test('setup → 9 dates of entries → invoice → files → re-share', async ({
   await page.getByRole('button', { name: 'Generate Regen Invoice' }).click();
   await expect(heading(page, 'New invoice')).toBeVisible();
   await expect(page.getByText('CC-2026-001')).toBeVisible();
-  await expect(page.getByText('9 on 9 dates (2 timesheet pages)')).toBeVisible();
+  await expect(page.getByText('9 on 9 dates (2 PDF pages)')).toBeVisible();
+  // No role on this phone: the office codes every budget line (decision 0049).
+  const codeRow = (name: RegExp) => page.getByRole('row', { name });
   await expect(
-    page.getByRole('row', { name: 'New CHWs: training, stipends, field hours 2.00 hrs $40.00' }),
+    codeRow(/Office to code.*New CHWs: training, stipends, field hours.*2\.00 hrs.*\$40\.00/),
   ).toBeVisible();
-  await expect(page.getByRole('row', { name: 'CHW referrals 7.00 hrs $140.00' })).toBeVisible();
+  await expect(codeRow(/Office to code.*CHW referrals.*7\.00 hrs.*\$140\.00/)).toBeVisible();
   await expect(
-    page.getByRole('row', { name: 'Outreach and marketing 3.00 hrs $60.00' }),
+    codeRow(/Office to code.*Outreach and marketing.*3\.00 hrs.*\$60\.00/),
   ).toBeVisible();
-  await expect(page.getByRole('row', { name: 'Total 12.00 hrs $240.00' })).toBeVisible();
+  await expect(codeRow(/Amount due.*12\.00 hrs.*\$240\.00/)).toBeVisible();
   await expectAccessible(page, 'invoice preview');
 
   // Create and share.
@@ -182,20 +184,24 @@ test('setup → 9 dates of entries → invoice → files → re-share', async ({
   const fingerprint = [...fingerprints][0] ?? '';
   expect(fingerprint).toMatch(/^[0-9a-f]{64}$/);
 
-  // Timesheet CSV: two pages of up to 7 dates, same fingerprint.
+  // Timesheet CSV: the daily log as one table, same fingerprint (decision 0049).
   const sheet = parseCsv(timesheetFile?.bytes ?? []);
-  expect(sheet.filter((r) => r[0] === 'Task')).toHaveLength(2);
+  expect(sheet.filter((r) => r[0] === 'Date')).toHaveLength(1);
+  expect(sheet.filter((r) => /^\d{4}-\d\d-\d\d$/.test(r[0] ?? ''))).toHaveLength(10);
+  expect(sheet.find((r) => r[0] === 'Total')?.slice(-3)).toEqual(['12.00', '', '240.00']);
   expect(sheet.find((r) => r[0] === 'Fingerprint')?.[1]).toBe(fingerprint);
 
-  // PDF: invoice page plus two timesheet pages, short fingerprint printed.
+  // PDF: invoice page plus the daily log, short fingerprint printed.
   const pdf = await readPdf(new Uint8Array(pdfFile?.bytes ?? []));
-  expect(pdf).toHaveLength(3);
+  expect(pdf).toHaveLength(2);
+  expect(pdf[0]?.text).toContain('Office to code (CHW referrals) GL account Class 7.00 $140.00');
   expect(pdf[0]?.text).toContain('Amount due 12.00 $240.00');
   expect(pdf[0]?.text).toContain(
     `Fingerprint ${`${fingerprint.slice(0, 4)}-${fingerprint.slice(4, 8)}`.toUpperCase()}`,
   );
-  expect(pdf[1]?.text).toContain('Dates worked 1–7 of 9');
-  expect(pdf[2]?.text).toContain('Dates worked 8–9 of 9');
+  expect(pdf[1]?.text).toContain('Daily log · TISUPP');
+  expect(pdf[1]?.text).toContain('DATE TASK NOTES HOURS PAY AMOUNT');
+  expect(pdf[1]?.text).toContain('Total 12.00 $240.00');
 
   // Picture of page 1 (decision 0018): its QR code carries the same fingerprint.
   const png = await readPng(page, pngFile?.bytes ?? []);
