@@ -64,7 +64,7 @@ Mark each step ✅ or ❌. Any ❌ blocks the release until fixed or accepted by
 
 | # | iPhone | Android |
 |---|---|---|
-| 6.1 | Setup: **Next** on Your details says "Check the box to adopt your signature." until the box is checked. The card shows `/s/` and the name as typed. | Same. |
+| 6.1 | Setup: **Next** on Your details says "Check the box to adopt your signature." until the box is checked. The card shows `/s/` and the name as typed, and **Change your name** under it puts the cursor in Your name. | Same. |
 | 6.2 | On a phone set up before this release, the invoice preview's button is gray and says **Add signature in Settings**; tapping it opens Settings at **Your signature**. Adopt it, go back: the button says **Apply signature**. | Same. |
 | 6.3 | **Apply signature** shows the stamp and "Signed" with today's date; **Undo signature** takes it back. Create the files. | Same. |
 | 6.4 | Open the PDF from Mail: the Contractor box shows the signature in italic, "Signed electronically in Regen Time Tracking", and today's date on the Date line. The reviewer's box still says "Sign here". | Open the PDF in **Adobe Acrobat Reader**: same. |

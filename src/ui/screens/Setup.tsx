@@ -1,6 +1,6 @@
 // Setup (SPEC §4, decisions 0005, 0027, 0030, 0046): your details and signature, pick your role,
 // review the role with its rates prefilled, then storage status.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import {
   adoptSignature,
   formatDollars,
@@ -18,7 +18,7 @@ import {
 import { FUNDING_SOURCES } from '../../funding-sources';
 import { findRole, ROLES_FILE } from '../../roles';
 import { phoneNow, type SetupDraft } from '../../storage';
-import { AdoptSignature, Field, Page } from '../components';
+import { AdoptSignature, Field, focusField, Page } from '../components';
 import { lineName, roleLabel } from '../format';
 import { sourceById, useApp } from '../store';
 import { StorageStatus } from './StorageStatus';
@@ -69,6 +69,7 @@ export function Setup() {
   const { data, actions } = useApp();
   const [form, setForm] = useState<SetupDraft>(() => actions.setupDraft());
   const [errors, setErrors] = useState<Errors>({});
+  const nameInput = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     void actions.requestPersistence();
@@ -132,6 +133,7 @@ export function Setup() {
         {(p) => (
           <input
             {...p}
+            ref={nameInput}
             class="inp"
             autocomplete="name"
             value={form.name}
@@ -189,13 +191,14 @@ export function Setup() {
         )}
       </Field>
       <h2 class="sec">Your signature</h2>
-      <p class="hint">
-        It goes on your invoices and timesheets when you tap Apply signature. Your name changes it.
-      </p>
+      <p class="hint">It goes on your invoices and timesheets when you tap Apply signature.</p>
       <AdoptSignature
         name={form.name}
         checked={form.adopted}
         error={errors['signature']}
+        onChangeName={() => {
+          focusField(nameInput.current);
+        }}
         onChange={(adopted) => {
           update({ ...form, adopted });
         }}

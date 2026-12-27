@@ -21,7 +21,7 @@ import { FUNDING_SOURCES } from '../../funding-sources';
 import { COUNT_DEFS } from '../../roles';
 import { phoneNow } from '../../storage';
 import { longDate } from '../../files/text';
-import { AdoptSignature, Confirm, Field, Page, SignatureStamp } from '../components';
+import { AdoptSignature, Confirm, Field, focusField, Page, SignatureStamp } from '../components';
 import { paperWord, plural, roleLabel, versionLabel } from '../format';
 import { sourceById, useApp } from '../store';
 import { raiseHint, validNextNumber } from './Setup';
@@ -48,7 +48,13 @@ interface RateQuestion {
 const NOT_SAVED = "Your phone couldn't save that. Try again.";
 
 /** "Your signature" (decision 0046): adopt it, or see it and remove it. Saved right away. */
-function SignatureSection({ typedName }: { typedName: string }) {
+function SignatureSection({
+  typedName,
+  onChangeName,
+}: {
+  typedName: string;
+  onChangeName: () => void;
+}) {
   const { data, actions } = useApp();
   const profile = data.profile;
   const [checked, setChecked] = useState(false);
@@ -114,6 +120,7 @@ function SignatureSection({ typedName }: { typedName: string }) {
             name={profile.name}
             checked={checked}
             error={error}
+            onChangeName={onChangeName}
             onChange={(next) => {
               setChecked(next);
               setError(undefined);
@@ -171,6 +178,7 @@ export function Settings() {
   const [form, setForm] = useState<Form>(initialForm);
   const [saved, setSaved] = useState<Form>(form);
   const [errors, setErrors] = useState<Partial<Record<string, string>>>({});
+  const nameInput = useRef<HTMLInputElement>(null);
   const [question, setQuestion] = useState<{
     asks: RateQuestion[];
     settings: SourceSettings[];
@@ -341,6 +349,7 @@ export function Settings() {
         {(p) => (
           <input
             {...p}
+            ref={nameInput}
             class="inp"
             autocomplete="name"
             value={form.name}
@@ -406,7 +415,12 @@ export function Settings() {
         </Field>
       )}
 
-      <SignatureSection typedName={form.name} />
+      <SignatureSection
+        typedName={form.name}
+        onChangeName={() => {
+          focusField(nameInput.current);
+        }}
+      />
 
       {Object.entries(form.sources).map(([id, s]) => {
         const source = sourceById(id);

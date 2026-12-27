@@ -32,6 +32,12 @@ test('setup waits for the signature to be adopted, and a new name takes it back'
   }).toPass();
   await expect(page.getByText('/s/ Carmen Cruz')).toBeVisible();
 
+  // The stamp is not a text box: it says where the name comes from and takes you there.
+  await expect(page.getByText('This is your name from Your details.')).toBeVisible();
+  await page.getByLabel('Initials').focus();
+  await page.getByRole('button', { name: 'Change your name' }).click();
+  await expect(page.getByLabel('Your name')).toBeFocused();
+
   await page.getByRole('button', { name: 'Next' }).click();
   await expect(page.getByText('Check the box to adopt your signature.')).toBeVisible();
   await expect(adoptBox(page)).toHaveAttribute('aria-invalid', 'true');
@@ -111,6 +117,10 @@ test('a phone set up earlier adopts its signature in Settings before the next in
   await gated.click();
   await expect(heading(page, 'Settings')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Your signature' })).toBeInViewport();
+  await expect(page.getByText('This is your name from Your details.')).toBeVisible();
+  await page.getByRole('button', { name: 'Change your name' }).click();
+  await expect(page.getByLabel('Your name')).toBeFocused();
+  await expect(page.getByLabel('Your name')).toBeInViewport();
   await page.getByRole('button', { name: 'Adopt signature' }).click();
   await expect(page.getByText('Check the box to adopt your signature.')).toBeVisible();
   await adoptBox(page).check();

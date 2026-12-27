@@ -332,13 +332,28 @@ interface FieldProps {
 // --- Signature (decision 0046) -----------------------------------------------------------------
 
 /** The typed signature as it prints on the files. */
-export function SignatureStamp({ text, detail }: { text: string; detail?: string | undefined }) {
+export function SignatureStamp({
+  text,
+  detail,
+  children,
+}: {
+  text: string;
+  detail?: string | undefined;
+  children?: ComponentChildren;
+}) {
   return (
     <div class="sig-stamp">
       <p class="sig-text">{text}</p>
       {detail && <p class="sig-detail">{detail}</p>}
+      {children}
     </div>
   );
+}
+
+/** Puts the cursor in a field and brings it into view. */
+export function focusField(input: HTMLInputElement | null): void {
+  input?.focus({ preventScroll: true });
+  input?.scrollIntoView({ block: 'center' });
 }
 
 export const ADOPT_TEXT = 'I adopt this as my electronic signature on invoices and timesheets.';
@@ -348,11 +363,14 @@ export function AdoptSignature({
   name,
   checked,
   onChange,
+  onChangeName,
   error,
 }: {
   name: string;
   checked: boolean;
   onChange: (checked: boolean) => void;
+  /** Takes the person to the "Your name" field: the stamp itself can't be typed in. */
+  onChangeName: () => void;
   error?: string | undefined;
 }) {
   const id = useId();
@@ -364,7 +382,16 @@ export function AdoptSignature({
       <SignatureStamp
         text={stamp}
         detail={printed === stamp ? undefined : `On your files it prints as ${printed}`}
-      />
+      >
+        <p class="sig-detail">
+          {name.trim()
+            ? 'This is your name from Your details.'
+            : 'Type your name in Your details to see it here.'}
+        </p>
+        <button type="button" class="txt txt-left sig-name-link" onClick={onChangeName}>
+          Change your name
+        </button>
+      </SignatureStamp>
       <label class="check">
         <input
           type="checkbox"
