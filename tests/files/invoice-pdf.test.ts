@@ -15,7 +15,12 @@ import {
   regen,
   tisupp,
 } from '../core/fixtures/wireframe-sample';
-import { csvText, invoiceFrom, sampleInvoice } from './helpers';
+// These are the files of records made before decision 0049; `coded-files.test.ts` has today's.
+import {
+  csvText,
+  legacyInvoiceFrom as invoiceFrom,
+  legacySampleInvoice as sampleInvoice,
+} from './helpers';
 import { readPdf } from './pdf-reader';
 
 const pdfOf = async (invoice: Awaited<ReturnType<typeof sampleInvoice>>, source = tisupp) => {

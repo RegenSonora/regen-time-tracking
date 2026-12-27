@@ -3,7 +3,12 @@ import { paginateTimesheet } from '../../src/core/timesheet';
 import { timesheetCsv } from '../../src/files/csv/timesheet-csv';
 import { findTestRole, makeEntry, regen, tisupp } from '../core/fixtures/wireframe-sample';
 import goldenTimesheet from './golden/wireframe-timesheet.csv?raw';
-import { csvText, invoiceFrom, sampleInvoice } from './helpers';
+// These are the files of records made before decision 0049; `coded-files.test.ts` has today's.
+import {
+  csvText,
+  legacyInvoiceFrom as invoiceFrom,
+  legacySampleInvoice as sampleInvoice,
+} from './helpers';
 
 describe('timesheet CSV (SPEC §7, decision 0001)', () => {
   it('matches the golden file for the wireframe sample', async () => {

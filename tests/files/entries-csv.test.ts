@@ -12,7 +12,7 @@ import {
   uuid,
 } from '../core/fixtures/wireframe-sample';
 import golden from './golden/wireframe-entries.csv?raw';
-import { csvText, invoiceFrom, sampleInvoice } from './helpers';
+import { asLegacy, csvText, invoiceFrom, sampleInvoice } from './helpers';
 
 const COLUMNS = entryLogColumns(countDefs);
 
@@ -32,7 +32,7 @@ describe('entry log CSV (SPEC §7, decisions 0001, 0024 and 0029)', () => {
   });
 
   it('has the fixed columns, then one per count in list order, for every invoice', async () => {
-    expect(COLUMNS.slice(0, 19)).toEqual([
+    expect(COLUMNS.slice(0, 23)).toEqual([
       'invoice_number',
       'fingerprint',
       'funding_source',
@@ -52,8 +52,13 @@ describe('entry log CSV (SPEC §7, decisions 0001, 0024 and 0029)', () => {
       'fee',
       'trip_fee',
       'gas_reimbursement',
+      // Decision 0049.
+      'gl_account',
+      'class',
+      'amount',
+      'gas_gl_account',
     ]);
-    expect(COLUMNS.slice(19, -4)).toEqual(countDefs.map((c) => c.id));
+    expect(COLUMNS.slice(23, -4)).toEqual(countDefs.map((c) => c.id));
     expect(COLUMNS.slice(-4)).toEqual(['other_counts', 'notes', 'created_at', 'updated_at']);
     const one = await invoiceFrom({
       entries: [
@@ -319,8 +324,79 @@ describe('entry log CSV (SPEC §7, decisions 0001, 0024 and 0029)', () => {
       ',2026-10-01,2026-10-01T22:30:00-07:00,2026-10-02T00:15:00-07:00,1:45:00,0:00:00,1.75,',
     );
     expect(line).toContain(
-      `,Domestic support,,Domestic support,18.00,,,,${','.repeat(countDefs.length)}Food boxes=2;`,
+      `,Domestic support,,Domestic support,18.00,,,,,,31.50,,${','.repeat(countDefs.length)}Food boxes=2;`,
     );
     expect(line).toContain(`,Food boxes=2; Library cards=1,"'-not a formula, ""really""",`);
+  });
+
+  it("writes each row's GL account, class and amount; gas is coded apart (decision 0049)", async () => {
+    const ccc = findTestRole('r-ccc01');
+    const invoice = await invoiceFrom({
+      source: regen,
+      role: ccc,
+      settings: { source_id: regen.id, rate_cents: 2000, nte_cents: null },
+      entries: [
+        makeEntry('2026-11-04', '09:00:00', '10:00:00', 'domestic-support', 'community-care-work', {
+          source_id: regen.id,
+          role_id: ccc.id,
+          tasks: [
+            { task_id: 'domestic-support', quarters: 2 },
+            { task_id: 'transportation-service', quarters: 2 },
+          ],
+          counts: { values: { miles_driven: 45 }, other: [] },
+        }),
+        makeEntry('2026-11-05', '09:00:00', '10:00:00', 'other', 'other-contractors', {
+          source_id: regen.id,
+          role_id: ccc.id,
+        }),
+      ],
+      prior_invoices: [],
+    });
+    const rows = rowsOf(entriesCsv(invoice, countDefs));
+    const codes = rows.map((r) =>
+      ['task', 'gl_account', 'class', 'amount', 'gas_reimbursement', 'gas_gl_account'].map(
+        (c) => r[COLUMNS.indexOf(c)],
+      ),
+    );
+    const cell = (r: number, c: string) => rows[r]?.[COLUMNS.indexOf(c)];
+    expect(codes[0]?.slice(0, 2)).toEqual(['Domestic support', cell(0, 'gl_account')]);
+    expect(cell(0, 'gl_account')).not.toBe('');
+    expect(cell(0, 'amount')).toBe('10.00');
+    expect(codes[1]).toEqual([
+      'Transportation service',
+      'Transportation Contractors',
+      'Community Health Initiative:Transportation Service',
+      '40.00',
+      '20.00',
+      'Fuel - transportation service',
+    ]);
+    expect(cell(0, 'gas_gl_account')).toBe('');
+    // amount and gas_reimbursement add up to the invoice total.
+    const sum = (c: string) =>
+      rows.reduce((total, r) => total + Number(r[COLUMNS.indexOf(c)] || 0), 0);
+    expect(Math.round((sum('amount') + sum('gas_reimbursement')) * 100)).toBe(invoice.total_cents);
+  });
+
+  it('leaves a blank code blank, with its amount (decision 0049)', async () => {
+    // No role on the phone: the office codes everything.
+    const rows = rowsOf(entriesCsv(await sampleInvoice(), countDefs));
+    for (const r of rows) {
+      expect(r[COLUMNS.indexOf('gl_account')]).toBe('');
+      expect(r[COLUMNS.indexOf('class')]).toBe('');
+      expect(r[COLUMNS.indexOf('amount')]).toMatch(/^\d+\.\d\d$/);
+    }
+    const total = rows.reduce((n, r) => n + Number(r[COLUMNS.indexOf('amount')]), 0);
+    expect(total).toBe(185);
+  });
+
+  it('leaves the four new columns blank for a record made before decision 0049', async () => {
+    const old = await asLegacy(await sampleInvoice());
+    const rows = rowsOf(entriesCsv(old, countDefs));
+    expect(csvText(entriesCsv(old, countDefs)).split('\r\n')[0]).toBe(COLUMNS.join(','));
+    for (const r of rows) {
+      expect(
+        ['gl_account', 'class', 'amount', 'gas_gl_account'].map((c) => r[COLUMNS.indexOf(c)]),
+      ).toEqual(['', '', '', '']);
+    }
   });
 });
